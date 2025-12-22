@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="type-container">
+            <span id="typewriter-text"></span><span class="cursor">|</span>
+            <p>Electrical Engineer</p>
+        </div>
+        
+    </header>
+    <nav>
+        <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+    <section id="about">
+        <h2>About Me</h2>
+        <div class="split-container">
+            <div class = "left">
+                <p>Hello and welcome to my portfolio! My name is Justin Lee and I am an Electrical Engineer based in Northern Virginia with a love for innovative technology and problem-solving. 
+                    I am currently a student at the University of Virginia expecting to graduate from the School of Engineering and Applied Sciences in 2027.</p>
+                <p>Outside of engineering, I enjoy watching movies, playing basketball, and exploring the outdoors.</p>
+                <p>Feel free to explore my projects and get in touch if you'd like to collaborate or learn more about my work!</p>
+            </div>
+            <div class = "right">
+                <img src="images/profile.JPG" alt="Justin Lee" class="profile-pic">
+            </div>
+        </div>
+    </section>
+    <section id="projects">
+        <h2>My Projects</h2>
+        <div class="project-item">
+            <h3>Boost Converter</h3>
+            <div class="split-container">
+                <div class="leftproject">
+                    <p>This boost converter project involved designing and building a DC-DC converter that steps up voltage from a lower level to a higher level(target 12V). 
+                        The project included selecting appropriate components, creating a schematic, and testing the circuit to ensure it met the desired specifications.</p>
+                    <p>The design of this boost converter was done primarily in KiCad using both the schematic and PCB layout tools. Once the PCB was ordered, 
+                        I also soldered all of our components onto the board and conducted thorough testing to verify functionality.</p>
+                    <p class="heading">Tools and Skills required: </p>
+                    <ul>
+                        <li>KiCad for schematic and PCB design</li>
+                        <li>Understanding of power electronics and DC-DC converter topologies</li>
+                        <li>Component selection and circuit simulation</li>
+                        <li>Soldering and PCB assembly</li>
+                        <li>Testing and troubleshooting electronic circuits</li>
+                    </ul>
+                </div>
+                <div class="rightproject">
+                    <div class="split-container">
+                        <div class="left">
+                            <img src="images/boostconverter.png" alt="Boost Converter" class="project-pic">
+                        </div>
+                        <div class="right">
+                            <img src="images/BoostConverterPCB.png" alt="Boost Converter PCB" class="project-pic">
+                        </div>
+                    </div>            
+                </div>
+            </div>
+        </div>
+        <div class="project-item">
+            <h3>Keep the Cells Alive!</h3>
+            <div class="split-container">
+                <div class="leftproject" id="ktca">
+                    <p>For "Keep the Cells Alive!", I worked in a team of five to design and build a system to keep biological cells alive through a transportational device. 
+                        The system focused on portability and temperature regulation, which were our main design constraints. To meet these contraints, we carefully designed and
+                    3D-printed our components around a styrofoam box as well as building a lock feature.</p>
+                    <p class="heading">Tools and Skills required: </p>
+                    <ul>
+                        <li>3D printing and CAD design</li>
+                        <li>Thermal management and insulation techniques</li>
+                        <li>Team collaboration and project management</li>
+                    </ul>
+                </div>
+                <div class="rightproject">
+                    <div class="split-container">
+                        <div class="left">
+                            <img src="images/keepthecellsalive2.png" alt="Keep the Cells Alive! Project" class="project-pic">
+                        </div>
+                        <div class="right">
+                            <img src="images/keepthecellsalive1.png" alt="Keep the Cells Alive! Project" class="project-pic">
+                        </div>
+                    </div>            
+                </div>
+            </div>
+        </div>
+        <div class="project-item">
+            <h3>555 Timer Voltage "Step Ladder"</h3>
+            <div class="split-container">
+                <div class="leftproject">
+                    <p>I attempted to simulate a voltage step ladder using multiple 555 timers. The goal was to create a series of decreasing voltage levels, 
+                        which would be useful for testing and calibrating electronic circuits.</p>
+                    <p>I started mapping out the design in KiCad, and then transitioned into building a physical prototype. For testing, I used my Waveform Generator and the Oscilloscope feature
+                        on my AD2 to verify the output voltages at each step of the ladder.</p>
+                    <p class="heading">Tools and Skills required: </p>
+                        <ul>
+                            <li>555 Timer ICs and circuit design</li>
+                            <li>Circuit design and manufacturing</li>
+                            <li>Signal analysis and oscilloscope usage</li>
+                        </ul>
+                </div>
+                <div class="rightproject">
+                    <div class="split-container">
+                        <div class="left">
+                            <img src="images/stepladder.png" alt="555 Timer Voltage Step Ladder" class="project-pic">
+                        </div>
+                        <div class="right">
+                            <div class="top-bottom-grid">
+                                <div class="top">
+                                    <img src="images/stepladder_screenshot.png" alt="555 Timer Voltage Step Ladder" class="project-pic">
+                                </div>
+                                <div class="bottom">
+                                    <img src="images/stepladder_circuit.png" alt="555 Timer Voltage Step Ladder Circuit" class="project-pic">
+                                </div>
+                            </div>
+                        </div>
+                    </div>            
+                </div>
+            </div>
+        </div>
+        <div class="project-item">
+            <h3>Door-No-Dash</h3>
+            <div class="split-container">
+                <div class="leftproject">
+                    <p>Based on a sustainability themed assignment, Door-No-Dash was the product of myself and my team of five. Our goal for the project was to create a locker
+                        that would prevent any food delivery theft, featuring a arduino-powered keypad that would lock and unlock the locker from the inside.</p>
+                    <p>Although the main focus of this project was to work with Arduinos and servo motors, I also gained experience in woodworking and construction</p>
+                    <p class="heading">Tools and Skills required: </p>
+                        <ul>
+                            <li>Arduino programming(C++) and servo motor control</li>
+                            <li>Woodworking and construction techniques</li>
+                            <li>Team collaboration and project management</li>
+                        </ul>
+                </div>
+                <div class="rightproject">
+                    <div class="split-container">
+                        <div class="left">
+                            <img src="images/doornodash2.png" alt="Door-No-Dash Project" class="project-pic">
+                        </div>
+                        <div class="right">
+                            <img src="images/doornodash1.png" alt="Door-No-Dash Project" class="project-pic">
+                        </div>
+                    </div>            
+                </div>
+            </div>
+        </div>
+        <div class="project-item">
+            <h3>This Website!</h3>
+            <p>I coded this website from scratch using HTML, CSS, and JavaScript :)</p>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2>Contact Me!</h2>
+        <p>Email: juslee567@gmail.com</p>
+        <p>Phone: (202) 845-4388</p>
+        <p>LinkedIn: <a href="https://www.linkedin.com/in/justinl70">linkedin.com/in/justinl70</a></p>
+    </section>
+    <footer>
+        <p>&copy; 2025 Justin Lee</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
