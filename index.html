@@ -1,173 +1,706 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Portfolio</title>
-    <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Justin Lee — Electrical Engineering</title>
+<meta name="description" content="Justin Lee — electrical engineering student at the University of Virginia. Analog and mixed-signal circuit design, embedded firmware, and RF systems.">
+<meta name="author" content="Justin Lee">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Justin Lee — Electrical Engineering">
+<meta property="og:description" content="Analog and mixed-signal circuit design, embedded firmware, and RF systems. B.S. Electrical Engineering, University of Virginia.">
+<meta property="og:url" content="https://justinylee.dev/">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <header>
-        <div class="type-container">
-            <span id="typewriter-text"></span><span class="cursor">|</span>
-            <p>Electrical Engineer</p>
-        </div>
-        
-    </header>
-    <nav>
-        <ul>
-            <li><a href="#about">About</a></li>
-            <li><a href="#projects">Projects</a></li>
-            <li><a href="#contact">Contact</a></li>
-        </ul>
-    </nav>
-    <section id="about">
-        <h2>About Me</h2>
-        <div class="split-container">
-            <div class = "left">
-                <p>Hello and welcome to my portfolio! My name is Justin Lee and I am an Electrical Engineer based in Northern Virginia with a love for innovative technology and problem-solving. 
-                    I am currently a student at the University of Virginia expecting to graduate from the School of Engineering and Applied Sciences in 2027.</p>
-                <p>Outside of engineering, I enjoy watching movies, playing basketball, and exploring the outdoors.</p>
-                <p>Feel free to explore my projects and get in touch if you'd like to collaborate or learn more about my work!</p>
-            </div>
-            <div class = "right">
-                <img src="images/profile.JPG" alt="Justin Lee" class="profile-pic">
-            </div>
-        </div>
-    </section>
-    <section id="projects">
-        <h2>My Projects</h2>
-        <div class="project-item">
-            <h3>Boost Converter</h3>
-            <div class="split-container">
-                <div class="leftproject">
-                    <p>This boost converter project involved designing and building a DC-DC converter that steps up voltage from a lower level to a higher level(target 12V). 
-                        The project included selecting appropriate components, creating a schematic, and testing the circuit to ensure it met the desired specifications.</p>
-                    <p>The design of this boost converter was done primarily in KiCad using both the schematic and PCB layout tools. Once the PCB was ordered, 
-                        I also soldered all of our components onto the board and conducted thorough testing to verify functionality.</p>
-                    <p class="heading">Tools and Skills required: </p>
-                    <ul>
-                        <li>KiCad for schematic and PCB design</li>
-                        <li>Understanding of power electronics and DC-DC converter topologies</li>
-                        <li>Component selection and circuit simulation</li>
-                        <li>Soldering and PCB assembly</li>
-                        <li>Testing and troubleshooting electronic circuits</li>
-                    </ul>
-                </div>
-                <div class="rightproject">
-                    <div class="split-container">
-                        <div class="left">
-                            <img src="images/boostconverter.png" alt="Boost Converter" class="project-pic">
-                        </div>
-                        <div class="right">
-                            <img src="images/BoostConverterPCB.png" alt="Boost Converter PCB" class="project-pic">
-                        </div>
-                    </div>            
-                </div>
-            </div>
-        </div>
-        <div class="project-item">
-            <h3>Keep the Cells Alive!</h3>
-            <div class="split-container">
-                <div class="leftproject" id="ktca">
-                    <p>For "Keep the Cells Alive!", I worked in a team of five to design and build a system to keep biological cells alive through a transportational device. 
-                        The system focused on portability and temperature regulation, which were our main design constraints. To meet these contraints, we carefully designed and
-                    3D-printed our components around a styrofoam box as well as building a lock feature.</p>
-                    <p class="heading">Tools and Skills required: </p>
-                    <ul>
-                        <li>3D printing and CAD design</li>
-                        <li>Thermal management and insulation techniques</li>
-                        <li>Team collaboration and project management</li>
-                    </ul>
-                </div>
-                <div class="rightproject">
-                    <div class="split-container">
-                        <div class="left">
-                            <img src="images/keepthecellsalive2.png" alt="Keep the Cells Alive! Project" class="project-pic">
-                        </div>
-                        <div class="right">
-                            <img src="images/keepthecellsalive1.png" alt="Keep the Cells Alive! Project" class="project-pic">
-                        </div>
-                    </div>            
-                </div>
-            </div>
-        </div>
-        <div class="project-item">
-            <h3>555 Timer Voltage "Step Ladder"</h3>
-            <div class="split-container">
-                <div class="leftproject">
-                    <p>I attempted to simulate a voltage step ladder using multiple 555 timers. The goal was to create a series of decreasing voltage levels, 
-                        which would be useful for testing and calibrating electronic circuits.</p>
-                    <p>I started mapping out the design in KiCad, and then transitioned into building a physical prototype. For testing, I used my Waveform Generator and the Oscilloscope feature
-                        on my AD2 to verify the output voltages at each step of the ladder.</p>
-                    <p class="heading">Tools and Skills required: </p>
-                        <ul>
-                            <li>555 Timer ICs and circuit design</li>
-                            <li>Circuit design and manufacturing</li>
-                            <li>Signal analysis and oscilloscope usage</li>
-                        </ul>
-                </div>
-                <div class="rightproject">
-                    <div class="split-container">
-                        <div class="left">
-                            <img src="images/stepladder.png" alt="555 Timer Voltage Step Ladder" class="project-pic">
-                        </div>
-                        <div class="right">
-                            <div class="top-bottom-grid">
-                                <div class="top">
-                                    <img src="images/stepladder_screenshot.png" alt="555 Timer Voltage Step Ladder" class="project-pic">
-                                </div>
-                                <div class="bottom">
-                                    <img src="images/stepladder_circuit.png" alt="555 Timer Voltage Step Ladder Circuit" class="project-pic">
-                                </div>
-                            </div>
-                        </div>
-                    </div>            
-                </div>
-            </div>
-        </div>
-        <div class="project-item">
-            <h3>Door-No-Dash</h3>
-            <div class="split-container">
-                <div class="leftproject">
-                    <p>Based on a sustainability themed assignment, Door-No-Dash was the product of myself and my team of five. Our goal for the project was to create a locker
-                        that would prevent any food delivery theft, featuring a arduino-powered keypad that would lock and unlock the locker from the inside.</p>
-                    <p>Although the main focus of this project was to work with Arduinos and servo motors, I also gained experience in woodworking and construction</p>
-                    <p class="heading">Tools and Skills required: </p>
-                        <ul>
-                            <li>Arduino programming(C++) and servo motor control</li>
-                            <li>Woodworking and construction techniques</li>
-                            <li>Team collaboration and project management</li>
-                        </ul>
-                </div>
-                <div class="rightproject">
-                    <div class="split-container">
-                        <div class="left">
-                            <img src="images/doornodash2.png" alt="Door-No-Dash Project" class="project-pic">
-                        </div>
-                        <div class="right">
-                            <img src="images/doornodash1.png" alt="Door-No-Dash Project" class="project-pic">
-                        </div>
-                    </div>            
-                </div>
-            </div>
-        </div>
-        <div class="project-item">
-            <h3>This Website!</h3>
-            <p>I coded this website from scratch using HTML, CSS, and JavaScript :)</p>
-        </div>
-    </section>
 
-    <section id="contact">
-        <h2>Contact Me!</h2>
-        <p>Email: juslee567@gmail.com</p>
-        <p>Phone: (202) 845-4388</p>
-        <p>LinkedIn: <a href="https://www.linkedin.com/in/justinl70">linkedin.com/in/justinl70</a></p>
-    </section>
-    <footer>
-        <p>&copy; 2025 Justin Lee</p>
-    </footer>
+<a class="skip-link" href="#main">Skip to content</a>
 
-    <script src="script.js"></script>
+<header class="site-header">
+  <nav class="nav" aria-label="Primary">
+    <a class="brand" href="index.html">Justin Lee<span class="dot">.</span></a>
+    <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav-links">Menu</button>
+    <div class="nav-links" id="nav-links">
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#education">Education</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+
+  <!-- ====================================================== hero ====== -->
+  <section class="hero wrap">
+    <div>
+      <p class="eyebrow">Electrical Engineering · University of Virginia</p>
+      <h1>Justin Lee</h1>
+      <p class="lede">
+        I build things where a schematic decision shows up as a waveform on a scope — and a
+        line of firmware shows up as something you can hear. Analog and mixed-signal circuit
+        design, bare-metal embedded firmware, and wireless infrastructure.
+      </p>
+      <div class="hero-meta">
+        <span>B.S. Electrical Engineering, Business Minor</span>
+        <span>Expected May 2028</span>
+        <span>Washington, D.C.</span>
+      </div>
+      <div class="btn-row">
+        <a class="btn primary" href="#projects">View Projects</a>
+        <a class="btn" href="JustinLee-Resume.pdf">Résumé (PDF)</a>
+        <a class="btn" href="mailto:juslee567@gmail.com">Email</a>
+      </div>
+    </div>
+    <img class="portrait" src="img/profile.jpg" alt="Portrait of Justin Lee" width="148" height="148">
+  </section>
+
+  <!-- ================================================ experience ====== -->
+  <section class="section" id="experience">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="section-label">
+          <span class="num">01</span>
+          <h2>Experience</h2>
+        </div>
+        <p class="section-sub">Engineering and teaching roles, most recent first.</p>
+      </div>
+
+      <div class="item has-media media-wide">
+        <div class="item-body">
+          <div class="item-head">
+            <h3>Machine Learning Undergraduate Teaching Assistant</h3>
+            <span class="when">Aug 2026 — Present</span>
+          </div>
+          <p class="org">Electrical &amp; Computer Engineering Department, University of Virginia</p>
+          <ul>
+            <li>Help students debug machine-learning code, interpret model performance, and build intuition for the underlying mathematics — linear algebra, probability, and calculus.</li>
+            <li>Collaborate with the professor and fellow TAs to design homework assignments and exam questions aligned to course learning objectives.</li>
+          </ul>
+        </div>
+
+        <div class="item-media">
+          <figure>
+            <a href="img/ml-training-loop.jpg" target="_blank" rel="noopener">
+              <img src="img/ml-training-loop.jpg" alt="Lecture slide titled &quot;Putting It Together — The Training Loop (Full Batch)&quot;: initialize weights randomly, then repeat a forward pass computing prediction and loss, a backward pass running backprop to get the loss gradient, and a gradient-descent weight update — stopping when loss is small enough or validation error increases. Below, a flow diagram runs Initialize, Forward, Loss, Backward, Update, looping back to repeat." loading="lazy">
+            </a>
+            <figcaption>Course material — the full-batch training loop</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="item has-media">
+        <div class="item-body">
+          <div class="item-head">
+            <h3>Wireless Systems Engineering Intern</h3>
+            <span class="when">Jun — Aug 2026</span>
+          </div>
+          <p class="org">UVA Information Technology Services · Charlottesville, VA</p>
+          <ul>
+            <li>Supported a <strong>$6M+ Wireless Network Refresh</strong>, deploying and configuring <strong>8,000+</strong> next-generation Mist access points across the 2.4, 5, and 6 GHz bands in academic, residential, and administrative buildings.</li>
+            <li>Conducted RF site surveys of <strong>650+ buildings</strong>, mapping signal coverage, channel allocation, and sources of interference to inform access-point placement, antenna orientation, and band/channel planning.</li>
+            <li>Analyzed propagation and coverage across varied building materials and floor plans to minimize dead zones and co-channel interference, coordinating with IT leadership to cut sites over with minimal downtime.</li>
+          </ul>
+        </div>
+
+        <div class="item-media">
+          <figure>
+            <a href="img/wireless-coverage.jpg" target="_blank" rel="noopener">
+              <img src="img/wireless-coverage.jpg" alt="Map of UVA Grounds with several hundred red markers showing access-point locations clustered across North Grounds, the Ivy Corridor, and Central Grounds" loading="lazy">
+            </a>
+            <figcaption>AP placements mapped across Grounds</figcaption>
+          </figure>
+          <figure>
+            <a href="img/wireless-ap.jpg" target="_blank" rel="noopener">
+              <img src="img/wireless-ap.jpg" alt="Wall-mounted Aruba access point with three external antennas, beside a wall data jack" loading="lazy">
+            </a>
+            <figcaption>Access point logged on a site survey</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================== projects ====== -->
+  <section class="section" id="projects">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="section-label">
+          <span class="num">02</span>
+          <h2>Selected Projects</h2>
+        </div>
+        <p class="section-sub">
+          Five builds spanning embedded firmware, analog signal chains, power electronics, and
+          RTL design — what each system does, how it was designed, and what was measured.
+        </p>
+      </div>
+
+      <!-- ---------------------------------------------------- 01 ----- -->
+      <article class="project has-media" id="music-player">
+        <div class="project-body">
+          <div class="project-head">
+            <span class="idx">01</span>
+            <h3>Embedded Music Player</h3>
+            <span class="when">Nov — Dec 2026</span>
+          </div>
+          <p class="stack">C · ARM Cortex-M0+ · TI MSPM0G3507 · Code Composer Studio</p>
+          <div class="project-links top">
+            <a href="https://github.com/justinleece/Embedded-Music-Player" target="_blank" rel="noopener">↗ github.com/justinleece/Embedded-Music-Player</a>
+          </div>
+          <p class="summary">
+            A pushbutton-controlled music player written in bare-metal C for a TI MSPM0G3507
+            (ARM Cortex-M0+), built and debugged in Code Composer Studio. Every timing path in
+            the firmware is driven by hardware — there is not a single busy-wait delay loop in
+            the project.
+          </p>
+
+          <h4>Firmware Design</h4>
+          <ul>
+            <li>Configured hardware timers at the <strong>register level</strong> to generate PWM audio tones and to time note durations, so tone frequency and note length are both set by timer periods rather than software counting.</li>
+            <li>Implemented interrupt-driven pause/resume as an explicit <strong>finite state machine</strong>, letting button input be serviced immediately without polling and without losing playback position.</li>
+            <li>Structured the codebase as a <strong>modular driver architecture</strong> — separate buzzer, timer, input, and LCD drivers behind their own interfaces — with songs stored in data tables so new tracks are data, not code.</li>
+          </ul>
+
+          <div class="specs">
+            <div class="spec"><span class="k">MCU</span><span class="v">TI MSPM0G3507</span></div>
+            <div class="spec"><span class="k">Core</span><span class="v">ARM Cortex-M0+</span></div>
+            <div class="spec"><span class="k">Language</span><span class="v">C (bare metal)</span></div>
+            <div class="spec"><span class="k">Audio</span><span class="v">Timer-driven PWM</span></div>
+            <div class="spec"><span class="k">Toolchain</span><span class="v">Code Composer Studio</span></div>
+          </div>
+        </div>
+
+        <div class="project-media">
+          <figure>
+            <a href="img/music-player-hardware.jpg" target="_blank" rel="noopener">
+              <img src="img/music-player-hardware.jpg" alt="TI LaunchPad development board with the Educational BoosterPack MKII attached, showing the colour LCD, piezo buzzer, joystick and the S1/S2 pushbuttons, connected over micro-USB" loading="lazy">
+            </a>
+            <figcaption>The TI LaunchPad and Educational BoosterPack MKII — LCD, buzzer and S1/S2 buttons the player drives</figcaption>
+          </figure>
+        </div>
+
+        <div class="figs">
+          <figure>
+            <a href="img/music-player-flowchart.jpg" target="_blank" rel="noopener">
+              <img src="img/music-player-flowchart.jpg" alt="Two-panel firmware flowchart. Left: the main function initializes the BoosterPack, LCD, buzzer PWM on TIMA1 and delay timer on TIMA0, then walks a NoteStruct song array, setting the PWM period per note and ending a note early if the state becomes Pause. Right: the pushbutton interrupt handler reads the GPIOA interrupt index, records which of S1 or S2 fired, and looks up the next state in a Pause/Start transition table." loading="lazy">
+            </a>
+            <figcaption>Firmware control flow — the main playback loop (left) and the pushbutton interrupt handler with its Pause/Start transition table (right)</figcaption>
+          </figure>
+        </div>
+
+        <div class="tags">
+          <span class="tag">Embedded C</span>
+          <span class="tag">ARM Cortex-M0+</span>
+          <span class="tag">Timers / PWM</span>
+          <span class="tag">Interrupts</span>
+          <span class="tag">Finite State Machine</span>
+          <span class="tag">Driver Architecture</span>
+          <span class="tag">Bare-Metal</span>
+        </div>
+      </article>
+
+      <!-- ---------------------------------------------------- 02 ----- -->
+      <article class="project has-media" id="audio-analyzer">
+        <div class="project-body">
+          <div class="project-head">
+            <span class="idx">02</span>
+            <h3>Stereo Audio Analyzer</h3>
+            <span class="when">Aug — Dec 2026</span>
+          </div>
+          <p class="stack">Analog circuit design · Power &amp; biasing · Hardware debugging</p>
+          <p class="summary">
+            A battery-powered analog board that splits stereo audio into bass (&lt; 250 Hz) and
+            treble (&gt; 1 kHz) bands and drives one LED per band, with brightness tracking the
+            signal level in each band in real time. Entirely analog — no microcontroller
+            anywhere in the signal path.
+          </p>
+
+          <h4>Signal Chain</h4>
+          <ul>
+            <li><strong>Input:</strong> 20 Hz high-pass filters on each channel to strip DC and subsonic content, into a <strong>gain-of-3 summing amplifier</strong> that combines left and right.</li>
+            <li><strong>Band split:</strong> 2nd-order <strong>Sallen-Key</strong> low-pass at 252 Hz and high-pass at 1.0 kHz, both designed for <em>Q</em> ≈ 0.71 (maximally flat Butterworth response) so neither band peaks at its corner.</li>
+            <li><strong>Level detection:</strong> super-diode (active) peak detectors with a 68 ms time constant — fast enough to follow musical transients, slow enough that the LEDs don't flicker on individual cycles.</li>
+            <li><strong>Output drive:</strong> a 1.1 kHz triangle-wave oscillator and comparator PWM-drive the bass LED, with a MOSFET driver handling the treble LED.</li>
+          </ul>
+
+          <h4>Power &amp; Verification</h4>
+          <ul>
+            <li>Generated <strong>±4.5 V rails from a single 9 V battery</strong> using a TLE2426 rail splitter, so the op-amps see a true bipolar supply while the whole board runs off one battery.</li>
+            <li>Checked filter corner frequencies and LED response in <strong>SPICE</strong> before assembly, then brought the populated board up on the bench and debugged it against the simulated response.</li>
+          </ul>
+
+          <div class="specs">
+            <div class="spec"><span class="k">Supply</span><span class="v">9 V → ±4.5 V</span></div>
+            <div class="spec"><span class="k">Bass Band</span><span class="v">&lt; 250 Hz</span></div>
+            <div class="spec"><span class="k">Treble Band</span><span class="v">&gt; 1 kHz</span></div>
+            <div class="spec"><span class="k">Filter Q</span><span class="v">≈ 0.71</span></div>
+            <div class="spec"><span class="k">Detector τ</span><span class="v">68 ms</span></div>
+            <div class="spec"><span class="k">PWM Carrier</span><span class="v">1.1 kHz</span></div>
+          </div>
+        </div>
+
+        <div class="project-media">
+          <figure>
+            <a href="img/audio-analyzer-board.jpg" target="_blank" rel="noopener">
+              <img src="img/audio-analyzer-board.jpg" alt="The assembled audio analyzer PCB on a breadboard: five DIP op-amps, through-hole resistors and capacitors, a 3.5 mm input jack, a 9 V battery clip, and the red and green band LEDs, with a multimeter alongside" loading="lazy">
+            </a>
+            <figcaption>The populated board under test on the bench</figcaption>
+          </figure>
+        </div>
+
+        <div class="figs">
+          <figure>
+            <a href="AudioAnalyzer-Schematic.pdf" target="_blank" rel="noopener">
+              <img src="img/audio-analyzer-schematic.png" alt="Full schematic of the stereo audio analyzer: 3.5 mm input jacks into input filters and a summing amplifier, splitting into a Sallen-Key low-pass and a Sallen-Key high-pass filter, each feeding a peak detector; a triangle-wave oscillator and comparator drive the bass LED while a second MOSFET stage drives the treble LED, all powered from a 9 V battery through a TLE2426 rail splitter" loading="lazy">
+            </a>
+            <figcaption>Full signal chain — input jacks and summing amp, the two Sallen-Key filters, peak detectors, triangle-wave oscillator and comparator, and the MOSFET LED drivers off a TLE2426 rail splitter. Opens the PDF.</figcaption>
+          </figure>
+        </div>
+
+        <div class="tags">
+          <span class="tag">Analog Design</span>
+          <span class="tag">Active Filters</span>
+          <span class="tag">Sallen-Key</span>
+          <span class="tag">Peak Detection</span>
+          <span class="tag">Rail Splitting</span>
+          <span class="tag">Comparators / PWM</span>
+          <span class="tag">SPICE</span>
+          <span class="tag">Bench Debug</span>
+        </div>
+      </article>
+
+      <!-- ---------------------------------------------------- 03 ----- -->
+      <article class="project has-media" id="distortion-pedal">
+        <div class="project-body">
+          <div class="project-head">
+            <span class="idx">03</span>
+            <h3>Analog Distortion Effects Pedal</h3>
+            <span class="when">July 2026</span>
+          </div>
+          <p class="stack">Mixed-signal circuit design · Op-amp clipping · SPICE verification</p>
+          <p class="summary">
+            A single-supply guitar overdrive built from the ground up: a high-impedance input
+            buffer feeds a variable-gain clipping stage, followed by a passive RC tone stack and
+            an output level control. The whole chain runs from one 9 V rail on a 4.5 V virtual
+            ground, and is captured as a self-contained SPICE netlist so every stage can be
+            simulated before parts touch a breadboard.
+          </p>
+
+          <h4>Four-Stage Signal Chain</h4>
+          <ul>
+            <li><strong>Input buffer</strong> — unity-gain follower with a 1 MΩ input impedance so the pedal doesn't load the guitar's pickups; a 0.01 µF / 1 MΩ pair sets a ~16 Hz high-pass corner.</li>
+            <li><strong>Gain &amp; clipping</strong> — non-inverting stage with a 500 kΩ drive rheostat in the feedback path for roughly 2× to 108× of AC gain, with a series gain-leg capacitor rolling gain off below ~720 Hz to keep the low end from turning to mud.</li>
+            <li><strong>Passive tone stack</strong> — a 20 kΩ pot modeled as a variable low-pass blend, with RC corners (<code>f_c = 1/2πRC</code>) chosen to shape response across the guitar's 80 Hz – 5 kHz range.</li>
+            <li><strong>Output level</strong> — a 100 kΩ volume divider into a 1 MΩ amp-input load model.</li>
+          </ul>
+
+          <h4>Clipping-Diode Study</h4>
+          <ul>
+            <li>Built swappable diode blocks into the netlist to compare clipping character directly: <strong>1N4148 silicon</strong> (symmetric, ±0.6 V), <strong>1N34A germanium</strong> (softer, ±0.3 V), and a <strong>red LED</strong> (more headroom, ±1.7 V).</li>
+            <li>Added an asymmetric configuration — two silicon diodes one way, one the other — to introduce even-order harmonics, then quantified the harmonic content of each option with a <code>.four</code> Fourier analysis at 440 Hz.</li>
+            <li>Wrote custom SPICE models for each diode family plus a one-pole op-amp macromodel (10 MΩ input, 100k DC gain, ~1 MHz GBW) to keep simulation fast while staying representative.</li>
+          </ul>
+
+          <h4>Verification</h4>
+          <ul>
+            <li>20 ms transient analysis at a 5 µs step, probing the clipping-stage and final outputs with a realistic 300 mV<sub>pk</sub>, 440 Hz guitar signal.</li>
+            <li>Parametric sweeps across the drive pot (0 → 500 kΩ) and tone/volume positions, plus a 10 Hz – 20 kHz AC sweep for small-signal frequency response.</li>
+          </ul>
+
+          <div class="specs">
+            <div class="spec"><span class="k">Supply</span><span class="v">9 V single rail</span></div>
+            <div class="spec"><span class="k">Virtual Ground</span><span class="v">4.5 V</span></div>
+            <div class="spec"><span class="k">Input Z</span><span class="v">1 MΩ</span></div>
+            <div class="spec"><span class="k">Gain Range</span><span class="v">2× — ~108×</span></div>
+            <div class="spec"><span class="k">Tone Band</span><span class="v">80 Hz — 5 kHz</span></div>
+          </div>
+        </div>
+
+        <div class="project-media">
+          <figure>
+            <a href="img/distortion-pedal-breadboard.jpg" target="_blank" rel="noopener">
+              <img src="img/distortion-pedal-breadboard.jpg" alt="Breadboard prototype of the distortion pedal: two breadboards carrying the op-amp gain and clipping stages, wired to quarter-inch jacks and drive, tone and level potentiometers, with component values worked out on graph paper alongside" loading="lazy">
+            </a>
+            <figcaption>Breadboard prototype — gain and clipping stages wired to the jacks and control pots</figcaption>
+          </figure>
+        </div>
+
+        <div class="project-links">
+          <a href="schematic.html">→ Full annotated schematic</a>
+        </div>
+
+        <div class="tags">
+          <span class="tag">Analog Design</span>
+          <span class="tag">Op-Amp Circuits</span>
+          <span class="tag">LTspice / ngspice</span>
+          <span class="tag">SPICE Modeling</span>
+          <span class="tag">Filter Design</span>
+          <span class="tag">Harmonic Analysis</span>
+          <span class="tag">Single-Supply Biasing</span>
+        </div>
+      </article>
+
+      <!-- ---------------------------------------------------- 04 ----- -->
+      <article class="project has-media" id="boost-converter">
+        <div class="project-body">
+          <div class="project-head">
+            <span class="idx">04</span>
+            <h3>DC-DC Boost Converter</h3>
+            <span class="when">Nov — Dec 2025</span>
+          </div>
+          <p class="stack">Power electronics · KiCad schematic &amp; PCB · Bench bring-up</p>
+          <p class="summary">
+            A switching boost converter designed and fabricated in a team of two, stepping a DC
+            supply up to at least 12 V across an LED load. A 555 timer in astable mode generates
+            the PWM that drives a MOSFET, chopping current through an inductor; energy storage,
+            switching behavior, and steady-state output ripple were the governing design
+            constraints.
+          </p>
+
+          <h4>Analytical Design</h4>
+          <ul>
+            <li>Measured the inductor's parasitic resistance (<strong>R<sub>L</sub> = 54.2 Ω</strong>) and solved the first-order <code>L·di/dt + R_L·i = V_CC − v_DS</code> inductor-current ODE to verify the inductor actually stores enough energy per cycle for boost operation.</li>
+            <li>Sized the 555 timing network from duty-cycle bounds — solving for <strong>R<sub>B</sub> = 1.25 kΩ</strong> (1.2 kΩ in stock) at <em>D</em> = 0.9, then <strong>C<sub>2</sub> = 0.47 µF</strong> to land the switching frequency at 500 Hz.</li>
+            <li>Set the output capacitor from a ripple budget: at a 4.55 mA load and 1% ripple (120 mV) the worst-case 1.8 ms ON-time draws 8.19 µC, requiring <strong>C<sub>3</sub> ≥ 68 µF</strong> — populated at 100 µF.</li>
+          </ul>
+
+          <h4>Simulation &amp; Fabrication</h4>
+          <ul>
+            <li>Validated the design in KiCad's SPICE engine before fabrication: the long transient run settles to <strong>≈ 13.3 V</strong> steady state at ~685 ms with minimal ripple, clearing the 12 V target.</li>
+            <li>Captured the schematic, routed the two-layer board in KiCad, and hand-soldered the assembly.</li>
+            <li>Measured the fabricated board's PWM on the scope — a clean 826.8 µs period with consistent duty cycle, confirming correct 555 astable operation.</li>
+          </ul>
+
+          <h4>Debugging the Output Discrepancy</h4>
+          <ul>
+            <li>The measured V<sub>out</sub> showed only a 1.6 – 3.3 V oscillation instead of rising above 12 V. Rather than chase component selection or assembly quality, I inspected the board against the layout and <strong>root-caused it to a routing fault: the J2 test pin was never electrically connected to the output node</strong>, so the real boosted voltage was never accessible at the probe point.</li>
+            <li>Wrote up the experimental and discussion sections of the lab report, documenting the fault, why no amount of re-measurement could have recovered the data, and what layout-review step would have caught it.</li>
+          </ul>
+
+          <div class="specs">
+            <div class="spec"><span class="k">Topology</span><span class="v">Boost (step-up)</span></div>
+            <div class="spec"><span class="k">Target Output</span><span class="v">≥ 12 V</span></div>
+            <div class="spec"><span class="k">Switching</span><span class="v">555 astable, 500 Hz</span></div>
+            <div class="spec"><span class="k">Output Cap</span><span class="v">100 µF</span></div>
+            <div class="spec"><span class="k">Sim Result</span><span class="v">13.3 V steady state</span></div>
+            <div class="spec"><span class="k">Team</span><span class="v">2 engineers</span></div>
+          </div>
+        </div>
+
+        <div class="project-links">
+          <a href="BoostConverter-LabReport.pdf" target="_blank" rel="noopener">↗ Full lab report (PDF)</a>
+        </div>
+
+        <div class="project-media">
+          <figure>
+            <a href="img/boost-converter.jpg" target="_blank" rel="noopener">
+              <img src="img/boost-converter.jpg" alt="The assembled boost converter circuit on the bench under test" loading="lazy">
+            </a>
+            <figcaption>Assembled converter under test</figcaption>
+          </figure>
+          <figure>
+            <a href="img/boost-converter-pcb.jpg" target="_blank" rel="noopener">
+              <img src="img/boost-converter-pcb.jpg" alt="The hand-soldered boost converter PCB, with the J2 test pin at the board edge left unrouted to the output node" loading="lazy">
+            </a>
+            <figcaption>Hand-soldered PCB — J2 left unrouted</figcaption>
+          </figure>
+        </div>
+
+
+        <div class="tags">
+          <span class="tag">Power Electronics</span>
+          <span class="tag">KiCad</span>
+          <span class="tag">PCB Layout</span>
+          <span class="tag">555 Timer</span>
+          <span class="tag">Ripple Analysis</span>
+          <span class="tag">Soldering</span>
+          <span class="tag">Oscilloscope</span>
+          <span class="tag">Failure Analysis</span>
+        </div>
+      </article>
+
+      <!-- ---------------------------------------------------- 05 ----- -->
+      <article class="project has-media" id="vhdl-cpu">
+        <div class="project-body">
+          <div class="project-head">
+            <span class="idx">05</span>
+            <h3>8-Bit CPU in VHDL</h3>
+            <span class="when">2025</span>
+          </div>
+          <p class="stack">VHDL · RTL design · ModelSim verification</p>
+          <div class="project-links top">
+            <a href="https://github.com/justinleece/simple-vhdl-cpu" target="_blank" rel="noopener">↗ github.com/justinleece/simple-vhdl-cpu</a>
+          </div>
+          <p class="summary">
+            A complete single-cycle 8-bit computer designed in VHDL — datapath, ALU, register
+            file, control unit, and memory interface — built around a compact eight-instruction
+            toy ISA and verified in simulation against a program loaded from a memory image. The
+            design is partitioned the way real processors are: a controller FSM on one side, a
+            datapath on the other, wired at the top level and driven by an external byte-wide
+            memory bus.
+          </p>
+
+          <h4>Architecture</h4>
+          <ul>
+            <li><strong>Datapath</strong> — program counter (with a delayed <code>PCprev</code> copy to support the PC-read instruction), instruction register, memory-address register, ALU, register file, an incrementer, and 2:1 muxes selecting between data and address sources.</li>
+            <li><strong>ALU</strong> — copy, add, bitwise AND, bitwise NOT, two's-complement negation, logical NOT, PC read, and immediate-mode variants, plus the <code>≤ 0</code> branch-condition logic (<code>eq</code>/<code>lt</code> flags) and PC-increment generation.</li>
+            <li><strong>Register file</strong> — four 8-bit registers with two read ports and one write port, addressed by fields decoded straight from the instruction word.</li>
+            <li><strong>Memory</strong> — a 256 × 8 behavioral RAM that self-initializes from a text file of <code>address data</code> hex pairs, reads combinationally, and writes on the falling clock edge.</li>
+          </ul>
+
+          <h4>Verification</h4>
+          <ul>
+            <li>Wrote a top-level testbench instantiating the CPU, the RAM, and a clock/reset generator (100 ns clock, reset released at 10 ns) to execute a program end to end in ModelSim/Questa.</li>
+            <li>Authored nine source files across the design — from generic N-bit incrementers and multiplexers up to the top-level CPU wrapper.</li>
+          </ul>
+
+          <div class="specs">
+            <div class="spec"><span class="k">Word Width</span><span class="v">8 bits</span></div>
+            <div class="spec"><span class="k">Instructions</span><span class="v">8 opcodes</span></div>
+            <div class="spec"><span class="k">Registers</span><span class="v">4 × 8-bit</span></div>
+            <div class="spec"><span class="k">Memory</span><span class="v">256 × 8 RAM</span></div>
+            <div class="spec"><span class="k">Clock</span><span class="v">100 ns (sim)</span></div>
+          </div>
+        </div>
+
+        <div class="project-media">
+          <figure>
+            <svg class="vhdl-diagram" viewBox="0 0 200 300" role="img"
+                 aria-label="Block diagram of the toy CPU. Inside the toy_cpu boundary, a controller FSM drives a datapath containing the program counter, instruction register, memory-address register, ALU, register file, muxes and incrementer. The CPU drives an address bus, data and memory write-enable down to an external 256-by-8 RAM, which returns data on data_in. The RAM initialises itself from ProgramData.txt.">
+              <defs>
+                <marker id="vhdl-arrow" viewBox="0 0 8 8" refX="7" refY="4"
+                        markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                  <path d="M0 0 L8 4 L0 8 z" fill="#8d949d"/>
+                </marker>
+              </defs>
+
+              <!-- chip boundary -->
+              <rect class="chip" x="6" y="6" width="188" height="190" rx="9"
+                    fill="none" stroke-width="1" stroke-dasharray="4 3"/>
+              <text class="t-tag" x="16" y="22">toy_cpu</text>
+
+              <!-- controller -->
+              <rect x="24" y="32" width="152" height="42" rx="6" fill="#fff" stroke="#c7ccd4"/>
+              <text class="t-box" x="100" y="53">Controller</text>
+              <text class="t-sub" x="100" y="66">FSM</text>
+
+              <line x1="100" y1="74" x2="100" y2="94" stroke="#8d949d" stroke-width="1.2"
+                    marker-end="url(#vhdl-arrow)"/>
+              <text class="t-note" x="105" y="88" text-anchor="start">control</text>
+
+              <!-- datapath -->
+              <rect x="24" y="96" width="152" height="88" rx="6" fill="#fff" stroke="#c7ccd4"/>
+              <text class="t-box" x="100" y="116">Datapath</text>
+              <text class="t-sub" x="100" y="133">PC · IR · MA</text>
+              <text class="t-sub" x="100" y="147">ALU · register file</text>
+              <text class="t-sub" x="100" y="161">muxes · incrementer</text>
+
+              <!-- external memory bus -->
+              <line x1="58" y1="196" x2="58" y2="238" stroke="#8d949d" stroke-width="1.2"
+                    marker-end="url(#vhdl-arrow)"/>
+              <text class="t-note" x="64" y="214" text-anchor="start">addr/data</text>
+              <line x1="142" y1="238" x2="142" y2="196" stroke="#8d949d" stroke-width="1.2"
+                    marker-end="url(#vhdl-arrow)"/>
+              <text class="t-note" x="136" y="230" text-anchor="end">data_in</text>
+
+              <!-- memory -->
+              <rect x="24" y="240" width="152" height="52" rx="6" fill="#fff" stroke="#c7ccd4"/>
+              <text class="t-box" x="100" y="261">RAM 256 × 8</text>
+              <text class="t-sub" x="100" y="276">loads ProgramData.txt</text>
+            </svg>
+            <figcaption>Controller FSM and datapath partitioned inside <code>toy_cpu</code>, driven against an external byte-wide memory bus</figcaption>
+          </figure>
+        </div>
+
+        <div class="tags">
+          <span class="tag">VHDL</span>
+          <span class="tag">RTL Design</span>
+          <span class="tag">Computer Architecture</span>
+          <span class="tag">ALU Design</span>
+          <span class="tag">FSM / Control Logic</span>
+          <span class="tag">Testbench Verification</span>
+          <span class="tag">ModelSim</span>
+        </div>
+      </article>
+
+      <div class="note">
+        <strong>Earlier work.</strong> Machine learning, CAD, and first-year design projects —
+        including an NCAA-to-NBA success predictor and a client-driven biomedical transport
+        device that placed top 7 of 158 at UVA's engineering expo — are collected on the
+        <a href="archive.html">past projects page</a>.
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================= education ====== -->
+  <section class="section" id="education">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="section-label">
+          <span class="num">03</span>
+          <h2>Education</h2>
+        </div>
+      </div>
+
+      <div class="item">
+        <div class="item-head">
+          <h3>University of Virginia</h3>
+          <span class="when">Expected May 2028</span>
+        </div>
+        <p class="org">B.S. Electrical Engineering · Business Minor · Charlottesville, VA</p>
+
+        <h4>Relevant Coursework</h4>
+        <div class="tags">
+          <span class="tag">AI Hardware</span>
+          <span class="tag">Embedded Systems</span>
+          <span class="tag">Signals &amp; Systems</span>
+          <span class="tag">Electronics</span>
+          <span class="tag">Applied Circuits</span>
+          <span class="tag">Digital Logic</span>
+          <span class="tag">Machine Learning</span>
+          <span class="tag">Data Structures &amp; Algorithms</span>
+        </div>
+
+        <h4>Activities</h4>
+        <div class="tags">
+          <span class="tag">Electronics Music Club</span>
+          <span class="tag">Mechatronics &amp; Robotics Society</span>
+          <span class="tag">Engineers Gone Global</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================================================== skills ====== -->
+  <section class="section" id="skills">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="section-label">
+          <span class="num">04</span>
+          <h2>Technical Skills</h2>
+        </div>
+      </div>
+
+      <div class="skill-grid">
+        <div class="skill-block">
+          <h4>Hardware &amp; Lab</h4>
+          <div class="tags">
+            <span class="tag">PCB Layout</span>
+            <span class="tag">Circuit Design &amp; Analysis</span>
+            <span class="tag">Oscilloscope</span>
+            <span class="tag">Multimeter</span>
+            <span class="tag">Function Generator</span>
+            <span class="tag">Logic Analyzer</span>
+            <span class="tag">Soldering</span>
+            <span class="tag">Breadboarding</span>
+            <span class="tag">LTspice / SPICE</span>
+            <span class="tag">Microcontrollers</span>
+          </div>
+        </div>
+
+        <div class="skill-block">
+          <h4>Concepts</h4>
+          <div class="tags">
+            <span class="tag">Analog &amp; Mixed-Signal Design</span>
+            <span class="tag">Embedded Systems</span>
+            <span class="tag">Control Systems</span>
+            <span class="tag">Digital Logic</span>
+            <span class="tag">Signals &amp; Systems</span>
+            <span class="tag">RF &amp; Propagation</span>
+          </div>
+        </div>
+
+        <div class="skill-block">
+          <h4>Languages</h4>
+          <div class="tags">
+            <span class="tag">C</span>
+            <span class="tag">C++</span>
+            <span class="tag">VHDL</span>
+            <span class="tag">Assembly</span>
+            <span class="tag">MATLAB</span>
+            <span class="tag">Python</span>
+            <span class="tag">Java</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag">TypeScript</span>
+            <span class="tag">PL/pgSQL</span>
+            <span class="tag">HTML / CSS</span>
+          </div>
+        </div>
+
+        <div class="skill-block">
+          <h4>Tools &amp; Software</h4>
+          <div class="tags">
+            <span class="tag">KiCad</span>
+            <span class="tag">Code Composer Studio</span>
+            <span class="tag">Arduino</span>
+            <span class="tag">Fusion 360</span>
+            <span class="tag">Git</span>
+            <span class="tag">Pandas</span>
+            <span class="tag">scikit-learn</span>
+            <span class="tag">Django</span>
+            <span class="tag">Spring Boot</span>
+            <span class="tag">Vite</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================================================== contact ====== -->
+  <section class="section" id="contact">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="section-label">
+          <span class="num">05</span>
+          <h2>Contact</h2>
+        </div>
+        <p class="section-sub">
+          Email is the fastest way to reach me. Happy to talk about internships, hardware
+          projects, or anything guitar-adjacent.
+        </p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="spec">
+          <span class="k">Email</span>
+          <span class="v"><a href="mailto:juslee567@gmail.com">juslee567@gmail.com</a></span>
+        </div>
+        <div class="spec">
+          <span class="k">LinkedIn</span>
+          <span class="v"><a href="https://www.linkedin.com/in/justinl70">/in/justinl70</a></span>
+        </div>
+        <div class="spec">
+          <span class="k">GitHub</span>
+          <span class="v"><a href="https://github.com/justinleece">justinleece</a></span>
+        </div>
+        <div class="spec">
+          <span class="k">Location</span>
+          <span class="v">Washington, D.C.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <span>© 2026 Justin Lee</span>
+    <div class="footer-links">
+      <a href="archive.html">Past Projects</a>
+      <a href="JustinLee-Resume.pdf">Résumé</a>
+      <a href="https://github.com/justinleece">GitHub</a>
+      <a href="https://www.linkedin.com/in/justinl70">LinkedIn</a>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
 </body>
 </html>

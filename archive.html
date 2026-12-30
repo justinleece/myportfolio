@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Past Projects — Justin Lee</title>
+<meta name="description" content="Earlier engineering, machine learning, and design projects by Justin Lee — NCAA-to-NBA success predictor, Keep The Cells Alive!, 555 timer step ladder, Door-No-Dash, and LeStudyBuddy.">
+<meta name="author" content="Justin Lee">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <nav class="nav" aria-label="Primary">
+    <a class="brand" href="index.html">Justin Lee<span class="dot">.</span></a>
+    <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav-links">Menu</button>
+    <div class="nav-links" id="nav-links">
+      <a href="index.html#experience">Experience</a>
+      <a href="index.html#projects">Projects</a>
+      <a href="archive.html" class="active">Past Projects</a>
+      <a href="index.html#contact">Contact</a>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+
+  <div class="page-head wrap">
+    <a class="back-link" href="index.html">← Back to main</a>
+    <p class="eyebrow">Archive</p>
+    <h1>Past Projects</h1>
+    <p class="lede">
+      Earlier work — applied machine learning, CAD and client-driven design, and the
+      first-year builds that got me into hardware in the first place. Kept here so the main
+      page stays focused on current engineering work.
+    </p>
+  </div>
+
+  <section class="section">
+    <div class="wrap">
+
+      <!-- ---------------------------------------------------- 01 ----- -->
+      <article class="project" id="nba-predictor">
+        <div class="project-head">
+          <span class="idx">01</span>
+          <h3>NCAA-to-NBA Success Predictor</h3>
+          <span class="when">April 2026</span>
+        </div>
+        <p class="stack">Python · scikit-learn · Pandas · Fuzzy record linkage</p>
+        <p class="summary">
+          Can a player's final college season predict whether they'll have a real NBA career?
+          This project builds the whole pipeline to find out — scraping and merging college
+          basketball statistics from 2009–2021 with NBA career outcomes across 25,000+ player
+          records, defining a defensible success label, and comparing classification and
+          regression models on the result.
+        </p>
+
+        <h4>Data Pipeline</h4>
+        <ul>
+          <li>Reduced the college dataset to one row per player — their final season before the draft — then pulled sixteen seasons of NBA totals and aggregated them into career-level games, minutes, points, and assists.</li>
+          <li>Built a name-normalization function using Unicode NFD decomposition to strip diacritics, then handled hyphenation and casing, so "Nikola Jokić" and "nikola jokic" resolve to the same player.</li>
+          <li>Matched exactly first, then fell back to <code>thefuzz</code> token matching at a 90% score cutoff <em>only</em> for the unmatched remainder — keeping linkage fast while still catching genuine spelling variants.</li>
+        </ul>
+
+        <h4>Labeling &amp; Leakage Control</h4>
+        <ul>
+          <li>Defined success as a binary label — 150+ career games <em>and</em> 3,000+ career minutes — producing a near-balanced target across 621 drafted players.</li>
+          <li>Explicitly dropped the columns the label was derived from (games played, total minutes) plus matching metadata, and removed draft pick position, keeping the model genuinely <strong>pre-draft</strong> rather than leaking the draft's own verdict.</li>
+        </ul>
+
+        <h4>Modeling</h4>
+        <ul>
+          <li>Built a scikit-learn <code>ColumnTransformer</code> pipeline — median imputation and standard scaling for numerics, most-frequent imputation and one-hot encoding for categoricals — all fit inside the pipeline so preprocessing never leaks across the train/test split.</li>
+          <li>Trained and compared Logistic Regression (baseline), K-Nearest Neighbors, Random Forest, and a neural network for classification, plus Ridge regression for continuous outcomes, evaluating with classification reports and ROC-AUC on a stratified 80/20 split.</li>
+          <li>Added K-Means clustering on the preprocessed feature space as an unsupervised angle, surfacing player archetypes independent of the success label.</li>
+        </ul>
+
+        <div class="specs">
+          <div class="spec"><span class="k">College Data</span><span class="v">2009 — 2021</span></div>
+          <div class="spec"><span class="k">NBA Seasons</span><span class="v">2009 — 2024</span></div>
+          <div class="spec"><span class="k">Records Merged</span><span class="v">25,000+</span></div>
+          <div class="spec"><span class="k">Modeled Players</span><span class="v">621 drafted</span></div>
+          <div class="spec"><span class="k">Match Cutoff</span><span class="v">90% fuzzy score</span></div>
+        </div>
+
+        <div class="tags">
+          <span class="tag">Python</span>
+          <span class="tag">scikit-learn</span>
+          <span class="tag">Pandas</span>
+          <span class="tag">NumPy</span>
+          <span class="tag">Fuzzy Record Linkage</span>
+          <span class="tag">Pipelines</span>
+          <span class="tag">Classification</span>
+          <span class="tag">Clustering</span>
+          <span class="tag">Web Scraping</span>
+        </div>
+      </article>
+
+      <!-- ---------------------------------------------------- 02 ----- -->
+      <article class="project" id="cells">
+        <div class="project-head">
+          <span class="idx">02</span>
+          <h3>Keep The Cells Alive!</h3>
+          <span class="when">Jan — May 2025</span>
+        </div>
+        <p class="stack">Fusion 360 · AutoCAD · 3D printing · Client-driven design</p>
+        <p class="summary">
+          UVA's Biomedical Engineering department had no effective way to transport live cell
+          cultures across Grounds — the stopgap, Styrofoam boxes, failed on temperature
+          moderation, sterility, and sustainability. Working in a team of five, we designed and
+          prototyped a purpose-built transport device. The project placed as a finalist,
+          <strong>top 7 of 158</strong>, at UVA's First-Year Engineering Expo.
+        </p>
+
+        <h4>Problem Definition</h4>
+        <ul>
+          <li><strong>Motion stabilization</strong> — cell structures aren't resistant to motion and confocal dish lids pop off in transit, so the device had to constrain movement inside the storage space.</li>
+          <li><strong>Temperature moderation</strong> — maintain a stable thermal environment and keep samples out of light.</li>
+          <li><strong>Sterility &amp; security</strong> — prevent contamination and hold contents firmly together.</li>
+          <li><strong>Carry-ability</strong> — movable by an average person, with storage variation for carrying different item types at once.</li>
+        </ul>
+
+        <h4>Research &amp; Gap Analysis</h4>
+        <ul>
+          <li>Ran a literature review across 10+ sources and found the gap that drove our design: very little research addresses <em>short-term</em> (1–3 day) cell transport, and almost none addresses transport on foot rather than by vehicle, or damage from motion rather than temperature alone.</li>
+          <li>Analyzed the client's existing Styrofoam solution as prior art — what it got right thermally and where it failed on sterility, motion, and sustainability.</li>
+        </ul>
+
+        <h4>Design &amp; Fabrication</h4>
+        <ul>
+          <li>Iterated the enclosure and internal retention geometry in AutoCAD and Fusion 360, then 3D-printed prototypes on Bambu Lab hardware for fit and handling testing.</li>
+          <li>Led design dialogue within the team and proposed the concepts that shaped the final fabrication plan, translating client interviews into concrete design requirements.</li>
+        </ul>
+
+        <div class="specs">
+          <div class="spec"><span class="k">Team Size</span><span class="v">5 students</span></div>
+          <div class="spec"><span class="k">Client</span><span class="v">UVA BME Dept.</span></div>
+          <div class="spec"><span class="k">Result</span><span class="v">Top 7 of 158</span></div>
+          <div class="spec"><span class="k">CAD</span><span class="v">Fusion 360 · AutoCAD</span></div>
+          <div class="spec"><span class="k">Fabrication</span><span class="v">Bambu Lab 3D print</span></div>
+        </div>
+
+        <div class="figs">
+          <figure>
+            <img src="img/cells-1.jpg" alt="Keep The Cells Alive! transport device prototype" loading="lazy">
+            <figcaption>Prototype enclosure with internal retention geometry</figcaption>
+          </figure>
+          <figure>
+            <img src="img/cells-2.jpg" alt="Keep The Cells Alive! device, alternate view" loading="lazy">
+            <figcaption>Alternate view showing the lid and locking feature</figcaption>
+          </figure>
+        </div>
+
+        <div class="tags">
+          <span class="tag">Fusion 360</span>
+          <span class="tag">AutoCAD</span>
+          <span class="tag">3D Printing</span>
+          <span class="tag">Design for Manufacturing</span>
+          <span class="tag">Requirements Engineering</span>
+          <span class="tag">Client Interviews</span>
+          <span class="tag">Technical Writing</span>
+          <span class="tag">Team Leadership</span>
+        </div>
+      </article>
+
+      <!-- ---------------------------------------------------- 03 ----- -->
+      <article class="project" id="step-ladder">
+        <div class="project-head">
+          <span class="idx">03</span>
+          <h3>555 Timer Voltage Step Ladder</h3>
+          <span class="when">2025</span>
+        </div>
+        <p class="stack">555 timer ICs · KiCad · Analog Discovery 2</p>
+        <p class="summary">
+          A self-directed attempt at generating a staircase of decreasing voltage levels using
+          multiple cascaded 555 timers — useful as a quick reference source for testing and
+          calibrating other circuits. Mapped out in KiCad first, then built as a physical
+          prototype on the bench.
+        </p>
+
+        <h4>Build &amp; Measurement</h4>
+        <ul>
+          <li>Designed the cascade in KiCad, then transitioned to a breadboard prototype to see how the real timers behaved against the schematic.</li>
+          <li>Drove the circuit with a waveform generator and captured each rung of the ladder on the Analog Discovery 2's oscilloscope to verify the output levels step as intended.</li>
+        </ul>
+
+        <div class="figs">
+          <figure>
+            <img src="img/stepladder.jpg" alt="555 timer step ladder circuit built on a breadboard" loading="lazy">
+            <figcaption>Breadboard prototype</figcaption>
+          </figure>
+          <figure>
+            <img src="img/stepladder-schematic.jpg" alt="KiCad schematic of the 555 timer step ladder" loading="lazy">
+            <figcaption>KiCad schematic</figcaption>
+          </figure>
+          <figure>
+            <img src="img/stepladder-scope.jpg" alt="Oscilloscope capture of the step ladder output" loading="lazy">
+            <figcaption>Scope capture of the stepped output</figcaption>
+          </figure>
+        </div>
+
+        <div class="tags">
+          <span class="tag">555 Timer</span>
+          <span class="tag">Analog Circuits</span>
+          <span class="tag">KiCad</span>
+          <span class="tag">Breadboarding</span>
+          <span class="tag">Oscilloscope</span>
+          <span class="tag">Signal Analysis</span>
+        </div>
+      </article>
+
+      <!-- ---------------------------------------------------- 04 ----- -->
+      <article class="project" id="doornodash">
+        <div class="project-head">
+          <span class="idx">04</span>
+          <h3>Door-No-Dash</h3>
+          <span class="when">Oct — Dec 2024</span>
+        </div>
+        <p class="stack">C++ · Arduino IDE · Servo control · Woodworking</p>
+        <p class="summary">
+          A sustainability-themed first-year design project: a wooden delivery locker that
+          locks and unlocks via an Arduino-driven keypad, built to stop food-delivery theft.
+          Fabricated in a team of five from bare lumber to working mechanism.
+        </p>
+
+        <h4>What It Involved</h4>
+        <ul>
+          <li>Programmed the Arduino in C++ to read a matrix keypad and drive a servo-actuated latch from inside the enclosure.</li>
+          <li>Ran functionality testing and iteration until the locking mechanism operated smoothly and repeatably.</li>
+          <li>Picked up fundamentals in embedded systems, circuit wiring, and microcontroller programming through hands-on prototyping — plus a fair amount of woodworking.</li>
+        </ul>
+
+        <div class="figs">
+          <figure>
+            <img src="img/doornodash-1.jpg" alt="Door-No-Dash delivery locker build" loading="lazy">
+            <figcaption>Finished locker</figcaption>
+          </figure>
+          <figure>
+            <img src="img/doornodash-2.jpg" alt="Door-No-Dash locker, alternate view" loading="lazy">
+            <figcaption>Keypad and latch mechanism</figcaption>
+          </figure>
+        </div>
+
+        <div class="tags">
+          <span class="tag">Arduino</span>
+          <span class="tag">C++</span>
+          <span class="tag">Servo Motors</span>
+          <span class="tag">Embedded Basics</span>
+          <span class="tag">Circuit Wiring</span>
+          <span class="tag">Fabrication</span>
+        </div>
+      </article>
+
+      <!-- ---------------------------------------------------- 05 ----- -->
+      <article class="project" id="lestudybuddy">
+        <div class="project-head">
+          <span class="idx">05</span>
+          <h3>LeStudyBuddy</h3>
+          <span class="when">March 2025</span>
+        </div>
+        <p class="stack">JavaScript · HTML · CSS · Git</p>
+        <p class="summary">
+          A LeBron James-themed study planner that generates personalized study plans and
+          motivational content. My first real front-end build — responsive page structure in
+          HTML/CSS, with an interactive calendar and plan generator in vanilla JavaScript.
+        </p>
+
+        <div class="tags">
+          <span class="tag">JavaScript</span>
+          <span class="tag">HTML / CSS</span>
+          <span class="tag">Responsive Layout</span>
+          <span class="tag">DOM Manipulation</span>
+          <span class="tag">Git</span>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <span>© 2026 Justin Lee</span>
+    <div class="footer-links">
+      <a href="index.html">Main</a>
+      <a href="JustinLee-Resume.pdf">Résumé</a>
+      <a href="https://github.com/justinleece">GitHub</a>
+      <a href="https://www.linkedin.com/in/justinl70">LinkedIn</a>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

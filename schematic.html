@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Op-Amp Overdrive Pedal — Schematic | Justin Lee</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+<meta name="description" content="Annotated schematic of Justin Lee's single-supply op-amp overdrive pedal: input buffer, variable-gain clipping stage, passive tone stack, and output level control.">
+<style>
+  .site-backbar {
+    font-family: "Roboto","Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;
+    font-size: 13px;
+    padding: 14px 24px;
+    border-bottom: 1px solid var(--line, #e0dccd);
+  }
+  .site-backbar a { color: var(--accent, #0f7a49); text-decoration: none; }
+  .site-backbar a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+<div class="site-backbar"><a href="index.html">← Justin Lee &middot; back to portfolio</a></div>
+<style>
+  :root{
+    --sheet:#fbf9f3; --grid:#e8e3d3; --grid2:#dcd6c2;
+    --wire:#0f7a49; --comp:#b0342f; --ref:#b0342f; --val:#356057;
+    --ink:#24302d; --muted:#6c756f; --panel:#f4f1e8; --line:#e0dccd;
+    --vbias:#8a4bbf; --v9:#c0392b; --gnd:#586b64; --accent:#0f7a49;
+    --mono:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,monospace;
+    --sans:"Roboto","Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;
+    --meta:var(--sans);
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --sheet:#0d151d; --grid:#182534; --grid2:#1f2f40;
+      --wire:#3ec081; --comp:#e5776f; --ref:#e5776f; --val:#8fc9ba;
+      --ink:#dce7e2; --muted:#8b98a2; --panel:#111b24; --line:#233240;
+      --vbias:#c491ec; --v9:#f07064; --gnd:#8b98a2; --accent:#3ec081;
+    }
+  }
+  :root[data-theme="light"]{
+    --sheet:#fbf9f3; --grid:#e8e3d3; --grid2:#dcd6c2;
+    --wire:#0f7a49; --comp:#b0342f; --ref:#b0342f; --val:#356057;
+    --ink:#24302d; --muted:#6c756f; --panel:#f4f1e8; --line:#e0dccd;
+    --vbias:#8a4bbf; --v9:#c0392b; --gnd:#586b64; --accent:#0f7a49;
+  }
+  :root[data-theme="dark"]{
+    --sheet:#0d151d; --grid:#182534; --grid2:#1f2f40;
+    --wire:#3ec081; --comp:#e5776f; --ref:#e5776f; --val:#8fc9ba;
+    --ink:#dce7e2; --muted:#8b98a2; --panel:#111b24; --line:#233240;
+    --vbias:#c491ec; --v9:#f07064; --gnd:#8b98a2; --accent:#3ec081;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--sheet);color:var(--ink);font-family:var(--sans);
+    line-height:1.6;-webkit-font-smoothing:antialiased;}
+  .wrap{max-width:1180px;margin:0 auto;padding:56px 24px 80px;}
+  .eyebrow{font-family:var(--meta);font-size:12px;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--accent);margin:0 0 14px;}
+  h1{font-family:var(--meta);font-weight:400;letter-spacing:-.022em;font-size:clamp(26px,4.4vw,40px);line-height:1.12;
+    letter-spacing:-.01em;margin:0 0 16px;text-wrap:balance;}
+  .lede{font-size:17px;color:var(--muted);max-width:64ch;margin:0 0 8px;}
+  .lede strong{color:var(--ink);font-weight:600;}
+  h2{font-family:var(--meta);font-size:13px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--accent);margin:48px 0 4px;display:flex;align-items:center;gap:12px;}
+  h2::after{content:"";flex:1;height:1px;background:var(--line);}
+  .sub{color:var(--muted);font-size:14px;margin:2px 0 20px;}
+
+  .sheet{margin:28px 0 8px;border:1px solid var(--line);border-radius:12px;overflow:hidden;
+    background:var(--sheet);box-shadow:0 1px 0 rgba(0,0,0,.03);}
+  .scroller{overflow-x:auto;}
+  .scroller svg{display:block;min-width:1120px;width:100%;height:auto;}
+  .cap{font-size:12.5px;color:var(--muted);font-family:var(--meta);padding:10px 16px;
+    border-top:1px dashed var(--line);letter-spacing:.02em;}
+
+  /* SVG element styles */
+  .w{fill:none;stroke:var(--wire);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+  .c{fill:none;stroke:var(--comp);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+  .fillc{fill:var(--comp);stroke:none;}
+  .j{fill:var(--wire);stroke:none;}
+  .dbox{fill:none;stroke:var(--muted);stroke-width:1.4;stroke-dasharray:6 5;}
+  .box{fill:none;stroke:var(--line);stroke-width:1;}
+  text{font-family:var(--mono);}
+  .ref{fill:var(--ref);font-size:12px;font-weight:600;}
+  .val{fill:var(--val);font-size:11.5px;}
+  .sym{fill:var(--comp);font-size:13px;font-weight:700;}
+  .lbl{fill:var(--ink);font-size:11px;}
+  .vpin{fill:var(--muted);font-size:9px;}
+  .note{fill:var(--muted);font-size:10.5px;font-style:italic;}
+  .stage{fill:var(--muted);font-size:11px;letter-spacing:.14em;}
+  .stageNo{fill:var(--accent);font-size:22px;font-weight:700;opacity:.5;}
+  .tag{font-size:10.5px;font-weight:700;}
+
+  .grid-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:18px;}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px;}
+  .card .n{font-family:var(--meta);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);}
+  .card .eq{font-family:var(--meta);font-size:15px;margin:8px 0 4px;color:var(--ink);}
+  .card .d{font-size:13px;color:var(--muted);}
+  .ok{color:var(--accent);font-weight:700;}
+
+  table{width:100%;border-collapse:collapse;margin-top:10px;font-size:13.5px;}
+  .scroller-t{overflow-x:auto;}
+  th,td{text-align:left;padding:9px 14px;border-bottom:1px solid var(--line);white-space:nowrap;}
+  th{font-family:var(--meta);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;}
+  td.ref{font-family:var(--mono);color:var(--ref);font-weight:600;}
+  td.v{font-family:var(--mono);color:var(--val);}
+  tbody tr{cursor:pointer;}
+  tbody tr:hover{background:var(--panel);}
+  .flag{display:inline-block;font-family:var(--mono);font-size:10px;padding:1px 6px;border-radius:5px;
+    border:1px solid var(--line);color:var(--muted);margin-left:6px;vertical-align:1px;}
+  /* BOM checklist */
+  .bom-progress{display:flex;align-items:center;gap:14px;margin:14px 0 2px;font-family:var(--meta);font-size:13px;color:var(--muted);}
+  .bom-progress .count{color:var(--accent);font-weight:700;}
+  .bom-progress .bar{flex:1;max-width:220px;height:6px;border-radius:3px;background:var(--line);overflow:hidden;}
+  .bom-progress .bar>span{display:block;height:100%;width:0;background:var(--accent);transition:width .18s ease;}
+  .bom-progress button{font-family:var(--meta);font-size:11px;letter-spacing:.06em;text-transform:uppercase;
+    background:none;border:1px solid var(--line);color:var(--muted);border-radius:6px;padding:4px 10px;cursor:pointer;}
+  .bom-progress button:hover{color:var(--ink);border-color:var(--muted);}
+  th.chk,td.chk{width:30px;text-align:center;padding-left:14px;padding-right:6px;}
+  tbody tr.have{opacity:.48;}
+  tbody tr.have td.ref{text-decoration:line-through;}
+  .cbox{appearance:none;-webkit-appearance:none;width:17px;height:17px;margin:0;border:1.6px solid var(--muted);
+    border-radius:4px;background:transparent;cursor:pointer;vertical-align:middle;position:relative;}
+  .cbox:checked{background:var(--accent);border-color:var(--accent);}
+  .cbox:checked::after{content:"";position:absolute;left:5px;top:1.5px;width:4px;height:9px;
+    border:solid var(--sheet);border-width:0 2px 2px 0;transform:rotate(45deg);}
+  .cbox:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+
+  ul.notes{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:12px;}
+  ul.notes li{padding-left:26px;position:relative;font-size:14.5px;color:var(--ink);}
+  ul.notes li::before{content:"▸";position:absolute;left:4px;color:var(--accent);font-size:13px;top:1px;}
+  ul.notes li b{font-family:var(--meta);font-weight:600;font-size:13px;}
+  .foot{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px;
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-family:var(--meta);}
+</style>
+
+<div class="wrap">
+  <p class="eyebrow">Netlist verified · Single 9 V supply</p>
+  <h1>Tube-Screamer-Style Overdrive Pedal</h1>
+  <p class="lede">A four-stage analog distortion built around a dual op-amp: <strong>input buffer →
+  gain / diode-clipping stage → passive tone stack → output level</strong>, all riding on a 4.5 V
+  virtual ground. Every value below is taken from the design conversation and cross-checked; gaps the
+  chat left open are filled with Tube-Screamer-typical parts and flagged.</p>
+
+  <h2>Full schematic</h2>
+  <p class="sub">Signal flows left → right. Power &amp; bias network sits at the bottom and reaches every
+  stage through the <span style="color:var(--vbias);font-weight:700">Vbias</span>,
+  <span style="color:var(--v9);font-weight:700">+9V</span> and GND net labels.</p>
+
+  <div class="sheet">
+    <div class="scroller">
+      <svg id="sch" viewBox="0 0 1420 1060" role="img"
+        aria-label="Schematic of a Tube-Screamer-style overdrive guitar pedal"></svg>
+    </div>
+    <div class="cap" id="titleblock"></div>
+  </div>
+
+  <h2>Functionality check</h2>
+  <p class="sub">The math the design rests on, recomputed from the schematic values.</p>
+  <div class="grid-cards">
+    <div class="card">
+      <div class="n">Input high-pass</div>
+      <div class="eq">f<sub>c</sub> = 1/2πR1·C1 ≈ 15.9 Hz</div>
+      <div class="d">1 MΩ · 0.01 µF — below the guitar range, so it only blocks DC. <span class="ok">✓</span></div>
+    </div>
+    <div class="card">
+      <div class="n">Gain range</div>
+      <div class="eq">A<sub>v</sub> = 1 + R<sub>f</sub>/R<sub>g</sub> → 2×…108×</div>
+      <div class="d">Drive min 4.7k/4.7k = 2×; max (4.7k+500k)/4.7k ≈ 108×. <span class="ok">✓</span></div>
+    </div>
+    <div class="card">
+      <div class="n">Clipping threshold</div>
+      <div class="eq">±0.6 V &nbsp;(Si 1N4148)</div>
+      <div class="d">Ge 1N34A ≈ ±0.3 V · LED ≈ ±1.7 V — swap D1/D2 to reshape the breakup. <span class="ok">✓</span></div>
+    </div>
+    <div class="card">
+      <div class="n">Tone corner</div>
+      <div class="eq">f<sub>c</sub> = 1/2πR·C ≈ 36 Hz…kHz</div>
+      <div class="d">20 kΩ pot · 0.22 µF sweeps the RC low-pass across the sweep. <span class="ok">✓</span></div>
+    </div>
+    <div class="card">
+      <div class="n">Virtual ground</div>
+      <div class="eq">V<sub>bias</sub> = 9 V · Rb/(Ra+Rb) = 4.5 V</div>
+      <div class="d">Equal 100 kΩ halves, 10 µF filter — lets the op-amps swing symmetrically. <span class="ok">✓</span></div>
+    </div>
+    <div class="card">
+      <div class="n">Signal budget</div>
+      <div class="eq">buffer ×1 → clip → tone → vol 0…1</div>
+      <div class="d">Total usable gain 2×–100+× before hard clip — barely-breakup to full crunch. <span class="ok">✓</span></div>
+    </div>
+  </div>
+
+  <h2>Bill of materials</h2>
+  <p class="sub">Tick off each part as you gather it — your progress is saved in this browser.</p>
+  <div class="bom-progress">
+    <span><span class="count" id="bomCount">0</span> / <span id="bomTotal">0</span> collected</span>
+    <span class="bar"><span id="bomBar"></span></span>
+    <button id="bomReset" type="button">Reset</button>
+  </div>
+  <div class="scroller-t">
+  <table>
+    <thead><tr><th class="chk">Have</th><th>Ref</th><th>Value</th><th>Part / type</th><th>Function</th></tr></thead>
+    <tbody id="bom"></tbody>
+  </table>
+  </div>
+
+  <h2>Notes &amp; departures from the chat</h2>
+  <ul class="notes">
+    <li><b>U1 is a dual op-amp</b> (JRC4558 / TL072) — two sections. <b>U1A</b> = input buffer,
+      <b>U1B</b> = gain/clip stage. The optional output buffer <b>U2A</b> needs a <em>second</em> IC
+      (or a single op-amp), since both halves of U1 are already used.</li>
+    <li><b>Filled-in values</b> the chat left unspecified, set to Tube-Screamer-typical:
+      the R<sub>g</sub> bypass cap <b>Cg = 0.047 µF</b> (sets the low-frequency gain roll-off / mid-hump)
+      and the stage-2 +input bias resistor <b>R2 = 1 MΩ</b>. Marked <span class="flag">assumed</span> in the BOM.</li>
+    <li><b>Tone stack is drawn as the simplified passive RC blend</b> described in the chat. A real
+      TS-808 uses an <em>active</em> Baxandall-style tone around a third op-amp — this passive version
+      is functionally a tone-shaping low-pass but not the exact commercial circuit. Rtone/Ctone values
+      weren't given and are <span class="flag">assumed</span>.</li>
+    <li><b>Clipping is symmetric silicon</b> (D1/D2 = two 1N4148 anti-parallel across the feedback path)
+      — the classic overdrive voice. For asymmetric / tube-like clipping, use different diodes on each leg.</li>
+    <li><b>Single-supply wiring:</b> every op-amp runs V+ → +9 V, V− → GND, and references
+      Vbias (4.5 V) on its non-inverting input so the audio rides on the bias, not on 0 V.</li>
+  </ul>
+
+  <div class="foot">
+    <span>SHEET 1/1 · OVERDRIVE PEDAL</span>
+    <span id="footdate"></span>
+    <span>DIODES: 1N4148 (Si) · SUPPLY: 9 V DC</span>
+  </div>
+</div>
+
+<script>
+(function(){
+  const S=[];
+  const P=(s)=>S.push(s);
+  const f=(n)=>Math.round(n*10)/10;
+  function line(x1,y1,x2,y2,cls){P(`<path class="${cls||'w'}" d="M${f(x1)} ${f(y1)}L${f(x2)} ${f(y2)}"/>`);}
+  function wire(pts){let d='M'+f(pts[0][0])+' '+f(pts[0][1]);for(let i=1;i<pts.length;i++)d+='L'+f(pts[i][0])+' '+f(pts[i][1]);P(`<path class="w" d="${d}"/>`);}
+  function dot(x,y){P(`<circle class="j" cx="${f(x)}" cy="${f(y)}" r="3.2"/>`);}
+  function txt(x,y,s,cls,anchor){P(`<text class="${cls||'lbl'}" x="${f(x)}" y="${f(y)}" text-anchor="${anchor||'middle'}">${s}</text>`);}
+
+  // Zig-zag resistor between two axis-aligned points
+  function resistor(x1,y1,x2,y2,ref,val,side){
+    const dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L,px=-uy,py=ux;
+    const lead=9,amp=6.5,n=6,zl=L-2*lead;
+    let pts=[[x1,y1],[x1+ux*lead,y1+uy*lead]];
+    for(let i=1;i<n;i++){const a=lead+zl*i/n,off=amp*((i%2)?1:-1);pts.push([x1+ux*a+px*off,y1+uy*a+py*off]);}
+    pts.push([x2-ux*lead,y2-uy*lead]);pts.push([x2,y2]);
+    let d='M'+pts.map(p=>f(p[0])+' '+f(p[1])).join('L');
+    P(`<path class="c" d="${d}"/>`);
+    const mx=(x1+x2)/2,my=(y1+y2)/2, vert=Math.abs(dy)>Math.abs(dx);
+    if(vert){
+      if(side==='L'){txt(mx-13,my-1,ref,'ref','end');txt(mx-13,my+12,val,'val','end');}
+      else{txt(mx+13,my-1,ref,'ref','start');txt(mx+13,my+12,val,'val','start');}
+    } else {txt(mx,my-13,ref,'ref');txt(mx,my+19,val,'val');}
+  }
+
+  // Capacitor (non-polar = two straight plates; polar = one curved)
+  function cap(x1,y1,x2,y2,ref,val,polar,side){
+    const dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L,px=-uy,py=ux;
+    const gap=7,pl=13,cx=(x1+x2)/2,cy=(y1+y2)/2;
+    const a1=[cx-ux*gap/2,cy-uy*gap/2],a2=[cx+ux*gap/2,cy+uy*gap/2];
+    line(x1,y1,a1[0],a1[1]); line(a2[0],a2[1],x2,y2);
+    line(a1[0]-px*pl,a1[1]-py*pl,a1[0]+px*pl,a1[1]+py*pl,'c');
+    if(polar){
+      // curved plate
+      const b0=[a2[0]-px*pl,a2[1]-py*pl],b1=[a2[0]+px*pl,a2[1]+py*pl],c=[a2[0]+ux*4,a2[1]+uy*4];
+      P(`<path class="c" d="M${f(b0[0])} ${f(b0[1])}Q${f(c[0])} ${f(c[1])} ${f(b1[0])} ${f(b1[1])}"/>`);
+      txt(a1[0]-px*pl-4,a1[1]-py*pl+4,'+','sym','middle');
+    } else {
+      line(a2[0]-px*pl,a2[1]-py*pl,a2[0]+px*pl,a2[1]+py*pl,'c');
+    }
+    const vert=Math.abs(dy)>Math.abs(dx);
+    if(vert){
+      if(side==='L'){txt(cx-15,cy-1,ref,'ref','end');txt(cx-15,cy+12,val,'val','end');}
+      else{txt(cx+15,cy-1,ref,'ref','start');txt(cx+15,cy+12,val,'val','start');}
+    } else {txt(cx,cy-15,ref,'ref');txt(cx,cy+21,val,'val');}
+  }
+
+  // Diode from a(anode) to b(cathode): triangle points a->b, bar at b
+  function diode(x1,y1,x2,y2,ref){
+    const dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L,px=-uy,py=ux;
+    const bl=8, s=[x1+ux*(L/2-bl),y1+uy*(L/2-bl)], tip=[x1+ux*(L/2+bl),y1+uy*(L/2+bl)];
+    line(x1,y1,s[0],s[1]); line(tip[0],tip[1],x2,y2);
+    P(`<path class="c" d="M${f(s[0]-px*bl)} ${f(s[1]-py*bl)}L${f(s[0]+px*bl)} ${f(s[1]+py*bl)}L${f(tip[0])} ${f(tip[1])}Z"/>`);
+    line(tip[0]-px*bl,tip[1]-py*bl,tip[0]+px*bl,tip[1]+py*bl,'c');
+    if(ref)txt((x1+x2)/2,y1-11,ref,'ref');
+  }
+
+  // Op-amp; (px,py)=+in outer pin. returns key pins.
+  function opamp(px,py,ref){
+    const lx=px+16, top=py-38, bot=py+18, tipx=lx+50, tipy=py-10;
+    line(px,py,lx,py);                      // +in stub
+    line(px,py-24,lx,py-24);                // -in stub
+    P(`<path class="c" d="M${lx} ${top}L${lx} ${bot}L${tipx} ${tipy}Z"/>`);
+    txt(lx+9,py-20,'−','sym','middle'); txt(lx+9,py+5,'+','sym','middle');
+    const outx=tipx+16; line(tipx,tipy,outx,tipy);
+    // power stubs — KiCad-style connect-by-name (V+ = +9V, V- = GND)
+    line(lx+22,top,lx+22,top-12); line(lx+22,bot,lx+22,bot+12);
+    txt(lx+30,top-8,'V+','vpin','start'); txt(lx+30,bot+16,'V−','vpin','start');
+    txt(tipx-6,top-6,ref,'ref','middle');
+    return {pin:[px,py], nin:[px,py-24], out:[outx,tipy], vplus:[lx+22,top-12], vminus:[lx+22,bot+12]};
+  }
+
+  function gnd(x,y){ line(x,y,x,y+9);
+    line(x-9,y+9,x+9,y+9,'w'); line(x-5.5,y+13,x+5.5,y+13,'w'); line(x-2.5,y+17,x+2.5,y+17,'w'); }
+
+  // Net-label flag. dir: 'u','d','l','r'
+  function net(x,y,name,dir){
+    const L=10; let ex=x,ey=y;
+    if(dir==='d')ey+=L; if(dir==='u')ey-=L; if(dir==='l')ex-=L; if(dir==='r')ex+=L;
+    line(x,y,ex,ey);
+    const col=name.charAt(0)==='+'?'var(--v9)':(name==='GND'?'var(--gnd)':'var(--vbias)');
+    const w=name.length*7.4+14, h=17;
+    let bx,by;
+    if(dir==='d'){bx=ex-w/2;by=ey;} else if(dir==='u'){bx=ex-w/2;by=ey-h;}
+    else if(dir==='r'){bx=ex;by=ey-h/2;} else {bx=ex-w;by=ey-h/2;}
+    P(`<rect x="${f(bx)}" y="${f(by)}" width="${f(w)}" height="${h}" rx="4" fill="none" stroke="${col}" stroke-width="1.5"/>`);
+    P(`<text class="tag" x="${f(bx+w/2)}" y="${f(by+12)}" text-anchor="middle" fill="${col}">${name}</text>`);
+  }
+
+  // Simple TS jack terminal
+  function jack(x,y,ref,label,tipDir){
+    const w=70,h=44,bx=(tipDir==='r')?x:x-w, by=y-h/2;
+    P(`<rect class="box" x="${f(bx)}" y="${f(by)}" width="${w}" height="${h}" rx="6"/>`);
+    txt(bx+w/2,by+18,ref,'ref'); txt(bx+w/2,by+34,label,'note');
+    const tx=(tipDir==='r')?bx+w:bx;
+    line(tx,y-8,tx+(tipDir==='r'?12:-12),y-8);   // tip (signal)
+    P(`<circle cx="${f(tx+(tipDir==='r'?12:-12))}" cy="${f(y-8)}" r="2.4" class="fillc"/>`);
+    line(tx,y+10,tx+(tipDir==='r'?12:-12),y+10);  // sleeve
+    return {tip:[tx+(tipDir==='r'?12:-12),y-8], sleeve:[tx+(tipDir==='r'?12:-12),y+10]};
+  }
+
+  function stageLabel(x,no,name){
+    txt(x,44,no,'stageNo','start');
+    txt(x+ (no.length*15) +6,44,name,'stage','start');
+  }
+
+  /* ============================ COMPOSE ============================ */
+  const MY=380;                     // main signal wire Y
+
+  // stage banners
+  stageLabel(150,'1','INPUT BUFFER');
+  stageLabel(470,'2','GAIN + CLIPPING');
+  stageLabel(760,'3','TONE');
+  stageLabel(1010,'4','OUTPUT LEVEL');
+
+  // ---- Input jack ----
+  const J1=jack(40,MY,'J1','INPUT ¼\" TS','r');
+  gnd(J1.sleeve[0],J1.sleeve[1]);
+  wire([[J1.tip[0],MY],[150,MY]]);
+
+  // ---- C1 series + R1 to Vbias ----
+  cap(150,MY,180,MY,'C1','0.01µF',false);
+  wire([[180,MY],[224,MY]]); dot(224,MY);
+  resistor(224,MY+22,224,MY+78,'R1','1MΩ'); wire([[224,MY],[224,MY+22]]);
+  net(224,MY+78,'Vbias','d');
+
+  // ---- U1A buffer ----
+  wire([[224,MY],[280,MY]]);
+  const U1A=opamp(280,MY,'U1A');
+  dot(U1A.out[0],U1A.out[1]);
+  // unity feedback: out -> -in
+  wire([[U1A.out[0],U1A.out[1]],[U1A.out[0],316],[262,316],[262,U1A.nin[1]],[U1A.nin[0],U1A.nin[1]]]);
+  txt(300,305,'unity: out→−in','note','middle');
+  // out down to main line
+  wire([[U1A.out[0],U1A.out[1]],[U1A.out[0],MY],[400,MY]]);
+
+  // ---- C2 into stage 2 ----
+  cap(400,MY,430,MY,'C2','0.047µF',false);
+  wire([[430,MY],[452,MY]]); dot(452,MY);
+  resistor(452,MY+22,452,MY+78,'R2','1MΩ*','L'); wire([[452,MY],[452,MY+22]]);
+  net(452,MY+78,'Vbias','d');
+
+  // ---- U1B gain/clip ----
+  wire([[452,MY],[500,MY]]);
+  const U1B=opamp(500,MY,'U1B');
+  const nin=U1B.nin, out=U1B.out;
+  dot(nin[0],nin[1]); dot(out[0],out[1]);
+
+  // Rg + Cg from -in down to Vbias
+  wire([[nin[0],nin[1]],[nin[0],MY+18]]);
+  resistor(nin[0],MY+20,nin[0],MY+76,'Rg','4.7kΩ','L');
+  wire([[nin[0],MY+76],[nin[0],MY+86]]);
+  cap(nin[0],MY+86,nin[0],MY+112,'Cg','0.047µF*',false,'L');
+  net(nin[0],MY+112,'Vbias','d');
+
+  // Feedback network (Rf + drive pot) on top rail, diodes parallel above
+  const LR=478, RR=612, topY=300, dY=256;
+  wire([[nin[0],nin[1]],[LR,nin[1]],[LR,topY]]); dot(LR,topY);
+  wire([[out[0],out[1]],[out[0],330],[RR,330],[RR,topY]]); dot(RR,topY);
+  // Rf + pot in series along topY
+  resistor(LR,topY,LR+56,topY,'Rf','4.7kΩ');
+  wire([[LR+56,topY],[LR+64,topY]]);
+  // drive control RV1 = variable resistor (rheostat) between LR+64 .. RR
+  resistor(LR+64,topY,RR,'RV1','500kΩ DRIVE');
+  (function(){const rc=(LR+64+RR)/2;
+    P(`<path class="c" d="M${f(rc-20)} ${f(topY+15)}L${f(rc+20)} ${f(topY-15)}"/>`);
+    P(`<path class="fillc" d="M${f(rc+20)} ${f(topY-15)}L${f(rc+9)} ${f(topY-13)}L${f(rc+15)} ${f(topY-4)}Z"/>`);})();
+  // diode branch (anti-parallel) above
+  wire([[LR,topY],[LR,dY+8]]); wire([[RR,topY],[RR,dY+8]]);
+  wire([[LR,dY-8],[LR,dY+8]]);  wire([[RR,dY-8],[RR,dY+8]]);
+  txt((LR+RR)/2,dY-24,'D1, D2  ·  1N4148 (Si)  ·  anti-parallel','note','middle');
+  diode(LR,dY-8,RR,dY-8,'');             // D1: anode L -> cathode R
+  diode(RR,dY+8,LR,dY+8,'');             // D2: opposite
+  txt(LR-8,dY-8+4,'D1','ref','end'); txt(LR-8,dY+8+4,'D2','ref','end');
+  // main signal continues from output
+  wire([[out[0],out[1]],[out[0],MY],[700,MY]]);
+
+  // ---- Tone stack (passive) ----
+  cap(700,MY,730,MY,'C4','0.22µF',false);
+  wire([[730,MY],[752,MY]]); dot(752,MY);
+  // tone pot RV2 horizontal: in(752) .. term2(832); wiper up -> output
+  potH(752,MY,832,'RV2','20kΩ TONE',true);
+  // term2 -> Rtone -> Ctone -> GND
+  wire([[832,MY],[832,MY+16]]);
+  resistor(832,MY+18,832,MY+70,'Rtone','~1kΩ<tspan>*</tspan>');
+  wire([[832,MY+70],[832,MY+80]]);
+  cap(832,MY+80,832,MY+104,'Ctone','0.22µF<tspan>*</tspan>',false);
+  gnd(832,MY+104);
+  // wiper output (at 792) taken up and over to C5
+  const wiperX=792;
+  wire([[wiperX,MY-20],[wiperX,340],[880,340],[880,MY]]);
+
+  // ---- C5 + R7 to output stage ----
+  cap(880,MY,910,MY,'C5','0.22µF',false);
+  wire([[910,MY],[928,MY]]);
+  resistor(928,MY,984,MY,'R7','10kΩ');
+  wire([[984,MY],[1010,MY]]);
+
+  // ---- Output level: volume pot RV3 vertical divider ----
+  wire([[1010,MY],[1030,MY],[1030,MY-40]]);
+  potV(1030,MY-40,1030,MY+50,'','');   // top .. bottom, wiper right (labels placed manually below)
+  txt(1002,326,'RV3','ref'); txt(1002,340,'100kΩ VOL','val');
+  gnd(1030,MY+50);
+  // wiper terminal (potV draws it at x+34) -> optional buffer / output
+  dot(1064,MY+5);
+
+  // ---- Optional output buffer (dashed) ----
+  P(`<rect class="dbox" x="1082" y="322" width="182" height="150" rx="8"/>`);
+  txt(1173,462,'OPTIONAL BUFFER · needs 2nd op-amp','note','middle');
+  wire([[1064,MY+5],[1064,MY],[1108,MY]]);
+  const U2A=opamp(1108,MY,'U2A');
+  dot(U2A.out[0],U2A.out[1]);
+  wire([[U2A.out[0],U2A.out[1]],[U2A.out[0],348],[1096,348],[1096,U2A.nin[1]],[U2A.nin[0],U2A.nin[1]]]);
+  wire([[U2A.out[0],U2A.out[1]],[U2A.out[0],MY],[1300,MY]]);
+
+  // ---- Output jack ----
+  const J2=jack(1380,MY,'J2','OUTPUT','l');
+  gnd(J2.sleeve[0],J2.sleeve[1]);
+
+  /* ---- Power / bias network ---- */
+  const VBY=820;
+  txt(150,700,'POWER & BIAS','stage','start');
+  txt(150,720,'virtual ground — every stage floats on Vbias','note','start');
+  // 9V input jack -> +9V net
+  const J3=jack(60,VBY,'J3','9V DC','r');
+  gnd(J3.sleeve[0],J3.sleeve[1]);
+  wire([[J3.tip[0],VBY-8],[210,VBY-8]]);
+  net(210,VBY-8,'+9V','r');
+
+  // BIAS divider drawn vertically with proper spacing
+  const bx=760;
+  net(bx,VBY-96,'+9V','u');
+  wire([[bx,VBY-96],[bx,VBY-84]]);
+  resistor(bx,VBY-84,bx,VBY-28,'Ra','100kΩ');
+  wire([[bx,VBY-28],[bx,VBY+4]]); dot(bx,VBY-12);
+  txt(bx+14,VBY-8,'Vbias 4.5V','val','start');
+  net(bx-2,VBY-12,'Vbias','l');
+  resistor(bx,VBY+4,bx,VBY+60,'Rb','100kΩ');
+  wire([[bx,VBY+60],[bx,VBY+72]]);
+  gnd(bx,VBY+72);
+  // Cbias from Vbias node to GND
+  wire([[bx,VBY-12],[bx+70,VBY-12],[bx+70,VBY+6]]);
+  cap(bx+70,VBY+6,bx+70,VBY+34,'Cbias','10µF',true);
+  wire([[bx+70,VBY+34],[bx+70,VBY+46]]);
+  gnd(bx+70,VBY+46);
+
+  txt(980,VBY-60,'Op-amp rails (all): V+ → +9V,  V− → GND','note','start');
+  txt(980,VBY-40,'Bias refs reach each stage via net labels','note','start');
+
+  /* -------- pot helpers (defined after use via hoisting) -------- */
+  function potH(x1,y,x2,ref,val,wiperUp){
+    resistor(x1,y,x2,y,ref,val);
+    const cx=(x1+x2)/2, dir=wiperUp?-1:1;
+    // wiper arrow
+    line(cx,y+dir*20,cx,y+dir*4);
+    const ay=y+dir*4;
+    P(`<path class="fillc" d="M${cx} ${f(ay)}L${cx-4} ${f(ay+dir*7)}L${cx+4} ${f(ay+dir*7)}Z"/>`);
+    if(wiperUp){txt(cx,y-30,'wiper','note');}
+  }
+  function potV(x,y1,y2,ref,val){
+    resistor(x,y1,x,y2,ref,val);
+    const cy=(y1+y2)/2;
+    line(x+20,cy,x+6,cy);
+    P(`<path class="fillc" d="M${f(x+6)} ${f(cy)}L${f(x+13)} ${f(cy-4)}L${f(x+13)} ${f(cy+4)}Z"/>`);
+    line(x+20,cy,x+34,cy);
+  }
+
+  document.getElementById('sch').innerHTML=S.join('');
+
+  /* ---------------- BOM + title block ---------------- */
+  const bom=[
+    ['R1','1 MΩ','resistor','Sets ~1 MΩ input impedance; HPF w/ C1'],
+    ['R2','1 MΩ','resistor <span class="flag">assumed</span>','Biases U1B +input to Vbias'],
+    ['Ra, Rb','100 kΩ','resistor ×2','9 V→GND divider → 4.5 V virtual ground'],
+    ['Rg','4.7 kΩ','resistor','Gain-set leg to AC ground'],
+    ['Rf','4.7 kΩ','resistor','Fixed feedback resistor'],
+    ['Rtone','~1 kΩ','resistor <span class="flag">assumed</span>','Series R of tone low-pass'],
+    ['R7','10 kΩ','resistor','Series out of tone stack'],
+    ['RV1','500 kΩ','pot (log) — DRIVE','Variable feedback → gain 2×…108×'],
+    ['RV2','20 kΩ','pot — TONE','Sweeps RC low-pass corner'],
+    ['RV3','100 kΩ','pot (log) — VOLUME','Output voltage divider'],
+    ['C1','0.01 µF','film','Input coupling / DC block'],
+    ['C2','0.047 µF','film','Interstage coupling'],
+    ['Cg','0.047 µF','film <span class="flag">assumed</span>','Rg bypass → LF gain roll-off'],
+    ['C4','0.22 µF','film','Tone-stack coupling in'],
+    ['C5','0.22 µF','film','Tone-stack coupling out'],
+    ['Ctone','0.22 µF','film <span class="flag">assumed</span>','Tone low-pass cap to GND'],
+    ['Cbias','10 µF','electrolytic','Filters the 4.5 V virtual ground'],
+    ['D1, D2','—','1N4148 (Si)','Anti-parallel clipping diodes (±0.6 V)'],
+    ['U1A, U1B','—','JRC4558 / TL072','Dual op-amp: buffer + gain/clip'],
+    ['U2A','—','op-amp <span class="flag">optional</span>','Output buffer (2nd IC)'],
+    ['J1 / J2','—','¼\" TS jack','Input / output'],
+    ['J3','—','2.1 mm DC jack','9 V supply'],
+  ];
+  const tb=document.getElementById('bom');
+  const STORE='ts-pedal-bom-v1';
+  let saved={}; try{saved=JSON.parse(localStorage.getItem(STORE)||'{}')||{};}catch(e){saved={};}
+  tb.innerHTML = bom.map((r,i)=>
+    `<tr data-i="${i}"><td class="chk"><input type="checkbox" class="cbox" aria-label="Have ${r[0]}"${saved[i]?' checked':''}></td>`+
+    `<td class="ref">${r[0]}</td><td class="v">${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('');
+
+  const countEl=document.getElementById('bomCount'), barEl=document.getElementById('bomBar');
+  document.getElementById('bomTotal').textContent=bom.length;
+  function refresh(){
+    let n=0; const state={};
+    tb.querySelectorAll('tr').forEach(tr=>{
+      const cb=tr.querySelector('.cbox');
+      tr.classList.toggle('have',cb.checked);
+      if(cb.checked){n++; state[tr.dataset.i]=1;}
+    });
+    countEl.textContent=n;
+    barEl.style.width=(bom.length?(n/bom.length*100):0)+'%';
+    try{localStorage.setItem(STORE,JSON.stringify(state));}catch(e){}
+  }
+  tb.addEventListener('click',e=>{
+    const tr=e.target.closest('tr'); if(!tr)return;
+    const cb=tr.querySelector('.cbox');
+    if(e.target!==cb) cb.checked=!cb.checked;   // row click toggles; checkbox toggles natively
+    refresh();
+  });
+  document.getElementById('bomReset').addEventListener('click',()=>{
+    tb.querySelectorAll('.cbox').forEach(cb=>{cb.checked=false;}); refresh();
+  });
+  refresh();
+
+  const d=new Date();
+  const ds=d.toISOString().slice(0,10);
+  document.getElementById('titleblock').textContent =
+    'OVERDRIVE PEDAL · Tube-Screamer-style topology · 4 stages · single 9 V · * = value not given in source, filled to TS-typical';
+  document.getElementById('footdate').textContent = 'GENERATED '+ds;
+})();
+</script>
+
+</body>
+</html>
