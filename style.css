@@ -16,9 +16,9 @@
   --line:        #e6e8ec;
   --line-soft:   #f0f1f4;
 
-  --accent:      #1f4fd8;
-  --accent-ink:  #1739a3;
-  --accent-tint: #eef2fd;
+  --accent:      #6d3bd1;
+  --accent-ink:  #5326ab;
+  --accent-tint: #f3eefd;
 
   --line-hover:  #c8cdd5;  /* borders under the pointer */
   --wire:        #8d949d;  /* diagram arrows */
@@ -49,9 +49,9 @@
   --line:        #2a2f38;
   --line-soft:   #20242b;
 
-  --accent:      #7ea2ff;
-  --accent-ink:  #a9c1ff;
-  --accent-tint: #1a2340;
+  --accent:      #b49bff;
+  --accent-ink:  #cdbcff;
+  --accent-tint: #261d42;
 
   --line-hover:  #4a515d;
   --wire:        #7f8793;
