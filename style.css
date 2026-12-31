@@ -326,6 +326,13 @@ code {
   background: var(--bg-soft);
   transition: border-color 0.14s ease;
 }
+
+/* Two photos side by side. Each grows in proportion to its aspect ratio
+   (1012:1200 and 900:1200), so both land at the same height uncropped. */
+.item-media.media-pair { flex-direction: row; }
+.item-media.media-pair figure { flex: 900 1 0; }
+.item-media.media-pair figure:first-child { flex-grow: 1012; }
+
 .item-media a { display: block; }
 .item-media a:hover img { border-color: #c8cdd5; }
 .item-media figcaption { font-size: 0.68rem; margin-top: 6px; line-height: 1.45; }
