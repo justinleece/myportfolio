@@ -180,7 +180,7 @@ code {
   grid-template-columns: 1fr auto;
   gap: 44px;
   align-items: start;
-  padding: 76px 0 54px;
+  padding: 76px var(--gutter) 54px;
 }
 
 .eyebrow {
@@ -209,6 +209,16 @@ code {
   object-fit: cover;
   border: 1px solid var(--line);
 }
+
+/* Photo bubbles: the portrait on top, the two smaller ones side by side below. */
+.portraits {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  width: 220px;
+}
+.portrait.small { width: 104px; height: 104px; }
 
 .hero-meta {
   display: flex;
@@ -603,7 +613,9 @@ figcaption {
     gap: 26px;
     padding-top: 50px;
   }
-  .hero > .portrait { order: -1; width: 92px; height: 92px; }
+  .portraits { order: -1; width: auto; justify-content: flex-start; align-items: center; }
+  .portrait { width: 92px; height: 92px; }
+  .portrait.small { width: 72px; height: 72px; }
 
   .nav-toggle { display: block; }
 
