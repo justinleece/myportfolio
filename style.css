@@ -1,6 +1,6 @@
 /* ==========================================================================
    Justin Lee — Portfolio
-   Minimal light theme. Shared by index.html and archive.html.
+   Minimal theme, light and dark. Shared by index.html and archive.html.
    ========================================================================== */
 
 :root {
@@ -20,6 +20,10 @@
   --accent-ink:  #1739a3;
   --accent-tint: #eef2fd;
 
+  --line-hover:  #c8cdd5;  /* borders under the pointer */
+  --wire:        #8d949d;  /* diagram arrows */
+  --header-bg:   rgba(255, 255, 255, 0.86);
+
   --sans: "Roboto", "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
   --meta: var(--sans);
   --code: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
@@ -27,6 +31,33 @@
   --maxw:   1060px;
   --gutter: 28px;
   --nav-h:  62px;
+
+  color-scheme: light;
+}
+
+/* theme.js sets data-theme from the saved choice or the system setting. */
+:root[data-theme="dark"] {
+  --bg:          #0f1115;
+  --bg-soft:     #171a20;
+  --bg-tint:     #161b26;
+
+  --ink:         #eceef2;
+  --body:        #c3c8d0;
+  --muted:       #9aa2ad;
+  --faint:       #7f8793;
+
+  --line:        #2a2f38;
+  --line-soft:   #20242b;
+
+  --accent:      #7ea2ff;
+  --accent-ink:  #a9c1ff;
+  --accent-tint: #1a2340;
+
+  --line-hover:  #4a515d;
+  --wire:        #7f8793;
+  --header-bg:   rgba(15, 17, 21, 0.86);
+
+  color-scheme: dark;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -71,12 +102,12 @@ a:hover { color: var(--accent-ink); text-decoration: underline; text-underline-o
   left: -9999px;
   top: 8px;
   background: var(--ink);
-  color: #fff;
+  color: var(--bg);
   padding: 10px 16px;
   border-radius: 6px;
   z-index: 200;
 }
-.skip-link:focus { left: 16px; text-decoration: none; color: #fff; }
+.skip-link:focus { left: 16px; text-decoration: none; color: var(--bg); }
 
 /* ---------------------------------------------------------------- nav --- */
 
@@ -84,7 +115,7 @@ a:hover { color: var(--accent-ink); text-decoration: underline; text-underline-o
   position: sticky;
   top: 0;
   z-index: 100;
-  background: rgba(255, 255, 255, 0.86);
+  background: var(--header-bg);
   backdrop-filter: saturate(180%) blur(14px);
   -webkit-backdrop-filter: saturate(180%) blur(14px);
   border-bottom: 1px solid var(--line-soft);
@@ -121,6 +152,36 @@ a:hover { color: var(--accent-ink); text-decoration: underline; text-underline-o
   font-family: var(--meta);
   font-size: 0.82rem;
 }
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  background: none;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  color: var(--ink);
+  cursor: pointer;
+  transition: border-color 0.14s ease, background 0.14s ease;
+}
+.theme-toggle:hover { border-color: var(--line-hover); background: var(--bg-soft); }
+.theme-toggle svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* Shows the theme you'd switch to. */
+.theme-toggle .icon-sun,
+:root[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+:root[data-theme="dark"] .theme-toggle .icon-sun { display: block; }
 
 .nav-links { display: flex; align-items: center; gap: 2px; }
 
@@ -256,9 +317,9 @@ code {
   background: var(--bg);
   transition: border-color 0.14s ease, background 0.14s ease, color 0.14s ease;
 }
-.btn:hover { border-color: #d3d7de; background: var(--bg-soft); color: var(--ink); text-decoration: none; }
-.btn.primary { background: var(--ink); border-color: var(--ink); color: #fff; }
-.btn.primary:hover { background: #000; border-color: #000; color: #fff; }
+.btn:hover { border-color: var(--line-hover); background: var(--bg-soft); color: var(--ink); text-decoration: none; }
+.btn.primary { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.btn.primary:hover { background: var(--body); border-color: var(--body); color: var(--bg); }
 
 /* --------------------------------------------------------------- section */
 
@@ -347,7 +408,7 @@ code {
 .item-media.media-pair figure:first-child { flex-grow: 1012; }
 
 .item-media a { display: block; }
-.item-media a:hover img { border-color: #c8cdd5; }
+.item-media a:hover img { border-color: var(--line-hover); }
 .item-media figcaption { font-size: 0.68rem; margin-top: 6px; line-height: 1.45; }
 
 /* The container is wide enough that unconstrained prose would run to ~115
@@ -431,6 +492,9 @@ code {
    user units, not pixels. */
 .vhdl-diagram text { font-family: var(--sans); }
 .vhdl-diagram .chip { stroke: var(--accent); }
+.vhdl-diagram .block { fill: var(--bg); stroke: var(--line-hover); }
+.vhdl-diagram .wire { stroke: var(--wire); }
+.vhdl-diagram .wire-tip { fill: var(--wire); }
 .vhdl-diagram .t-box  { font-size: 11.5px; font-weight: 500; fill: var(--ink);   text-anchor: middle; }
 .vhdl-diagram .t-sub  { font-size: 8px;    fill: var(--muted); text-anchor: middle; }
 .vhdl-diagram .t-note { font-size: 7.5px;  fill: var(--faint); }
@@ -443,7 +507,7 @@ code {
   transition: border-color 0.14s ease;
 }
 .project-media a { display: block; }
-.project-media a:hover img { border-color: #c8cdd5; }
+.project-media a:hover img { border-color: var(--line-hover); }
 .project-media figcaption { font-size: 0.68rem; margin-top: 6px; line-height: 1.45; }
 
 /* spec table — small key/value grid */
@@ -555,7 +619,7 @@ figcaption {
 
 /* ------------------------------------------------------------ page heads */
 
-.page-head { padding: 72px 0 10px; }
+.page-head { padding: 72px var(--gutter) 10px; }
 .page-head h1 { margin-bottom: 16px; }
 .page-head .lede { font-size: 1.08rem; color: var(--muted); max-width: 58ch; }
 

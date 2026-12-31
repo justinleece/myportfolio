@@ -8,8 +8,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
 <meta name="description" content="Annotated schematic of Justin Lee's single-supply op-amp overdrive pedal: input buffer, variable-gain clipping stage, passive tone stack, and output level control.">
+<script src="theme.js"></script>
 <style>
   .site-backbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
     font-family: "Roboto","Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;
     font-size: 13px;
     padding: 14px 24px;
@@ -17,10 +21,30 @@
   }
   .site-backbar a { color: var(--accent, #0f7a49); text-decoration: none; }
   .site-backbar a:hover { text-decoration: underline; }
+  .theme-toggle {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 34px; height: 34px; padding: 0; cursor: pointer;
+    background: none; border: 1px solid var(--line); border-radius: 7px; color: var(--ink);
+  }
+  .theme-toggle:hover { border-color: var(--muted); }
+  .theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .theme-toggle svg {
+    width: 17px; height: 17px; fill: none; stroke: currentColor;
+    stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+  }
+  .theme-toggle .icon-sun,
+  :root[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+  :root[data-theme="dark"] .theme-toggle .icon-sun { display: block; }
+  :root[data-theme="dark"] { color-scheme: dark; }
 </style>
 </head>
 <body>
-<div class="site-backbar"><a href="index.html">← Justin Lee &middot; back to portfolio</a></div>
+<div class="site-backbar"><a href="index.html">← Justin Lee &middot; back to portfolio</a>
+    <button class="theme-toggle" type="button" aria-label="Toggle dark mode">
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3 7 7M17 17l1.7 1.7M5.3 18.7 7 17M17 7l1.7-1.7"/></svg>
+    </button>
+</div>
 <style>
   :root{
     --sheet:#fbf9f3; --grid:#e8e3d3; --grid2:#dcd6c2;

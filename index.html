@@ -15,6 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+<script src="theme.js"></script>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -32,6 +33,10 @@
       <a href="#skills">Skills</a>
       <a href="#contact">Contact</a>
     </div>
+    <button class="theme-toggle" type="button" aria-label="Toggle dark mode">
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3 7 7M17 17l1.7 1.7M5.3 18.7 7 17M17 7l1.7-1.7"/></svg>
+    </button>
   </nav>
 </header>
 
@@ -488,7 +493,7 @@
               <defs>
                 <marker id="vhdl-arrow" viewBox="0 0 8 8" refX="7" refY="4"
                         markerWidth="5" markerHeight="5" orient="auto-start-reverse">
-                  <path d="M0 0 L8 4 L0 8 z" fill="#8d949d"/>
+                  <path class="wire-tip" d="M0 0 L8 4 L0 8 z"/>
                 </marker>
               </defs>
 
@@ -498,31 +503,31 @@
               <text class="t-tag" x="16" y="22">toy_cpu</text>
 
               <!-- controller -->
-              <rect x="24" y="32" width="152" height="42" rx="6" fill="#fff" stroke="#c7ccd4"/>
+              <rect x="24" y="32" width="152" height="42" rx="6" class="block"/>
               <text class="t-box" x="100" y="53">Controller</text>
               <text class="t-sub" x="100" y="66">FSM</text>
 
-              <line x1="100" y1="74" x2="100" y2="94" stroke="#8d949d" stroke-width="1.2"
+              <line x1="100" y1="74" x2="100" y2="94" class="wire" stroke-width="1.2"
                     marker-end="url(#vhdl-arrow)"/>
               <text class="t-note" x="105" y="88" text-anchor="start">control</text>
 
               <!-- datapath -->
-              <rect x="24" y="96" width="152" height="88" rx="6" fill="#fff" stroke="#c7ccd4"/>
+              <rect x="24" y="96" width="152" height="88" rx="6" class="block"/>
               <text class="t-box" x="100" y="116">Datapath</text>
               <text class="t-sub" x="100" y="133">PC · IR · MA</text>
               <text class="t-sub" x="100" y="147">ALU · register file</text>
               <text class="t-sub" x="100" y="161">muxes · incrementer</text>
 
               <!-- external memory bus -->
-              <line x1="58" y1="196" x2="58" y2="238" stroke="#8d949d" stroke-width="1.2"
+              <line x1="58" y1="196" x2="58" y2="238" class="wire" stroke-width="1.2"
                     marker-end="url(#vhdl-arrow)"/>
               <text class="t-note" x="64" y="214" text-anchor="start">addr/data</text>
-              <line x1="142" y1="238" x2="142" y2="196" stroke="#8d949d" stroke-width="1.2"
+              <line x1="142" y1="238" x2="142" y2="196" class="wire" stroke-width="1.2"
                     marker-end="url(#vhdl-arrow)"/>
               <text class="t-note" x="136" y="230" text-anchor="end">data_in</text>
 
               <!-- memory -->
-              <rect x="24" y="240" width="152" height="52" rx="6" fill="#fff" stroke="#c7ccd4"/>
+              <rect x="24" y="240" width="152" height="52" rx="6" class="block"/>
               <text class="t-box" x="100" y="261">RAM 256 × 8</text>
               <text class="t-sub" x="100" y="276">loads ProgramData.txt</text>
             </svg>
