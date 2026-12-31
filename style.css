@@ -203,22 +203,25 @@ code {
 }
 
 .portrait {
-  width: 148px;
-  height: 148px;
+  width: 55%;
+  height: auto;
+  aspect-ratio: 1;
   border-radius: 50%;
   object-fit: cover;
   border: 1px solid var(--line);
 }
 
-/* Photo bubbles: the portrait on top, the two smaller ones side by side below. */
+/* Photo bubbles: the portrait on top, the other two side by side below. Sized
+   as shares of the cluster, which fills the space beside the bio and shrinks
+   with the window so the text keeps a readable width. */
 .portraits {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: 12px;
-  width: 220px;
+  width: min(384px, 38vw);
 }
-.portrait.small { width: 104px; height: 104px; }
+.portrait.small { width: calc(50% - 6px); }
 
 .hero-meta {
   display: flex;
@@ -613,9 +616,9 @@ figcaption {
     gap: 26px;
     padding-top: 50px;
   }
-  .portraits { order: -1; width: auto; justify-content: flex-start; align-items: center; }
-  .portrait { width: 92px; height: 92px; }
-  .portrait.small { width: 72px; height: 72px; }
+  .portraits { order: -1; width: 100%; max-width: 460px; flex-wrap: nowrap; align-items: center; }
+  .portrait { width: auto; min-width: 0; flex: 38 1 0; }
+  .portrait.small { width: auto; flex: 31 1 0; }
 
   .nav-toggle { display: block; }
 
